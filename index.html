@@ -1030,7 +1030,9 @@
           <div class="lg:col-span-5 glass-panel p-5 rounded-2xl flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-bold text-stone-900" data-i18n="intl.map.hint">📍 Haz clic en un destino del mapa</span>
-              <span class="text-[10px] font-mono text-stone-500" data-i18n="intl.map.region">Europa Occidental</span>
+              <button type="button" data-open-360="irlanda" class="px-2.5 py-1 rounded-full bg-stone-900 hover:bg-amber-700 text-white text-[10px] font-bold transition-colors cursor-pointer flex items-center gap-1 shadow-sm">
+                <span>🌐</span><span data-i18n="intl.btn.360">Vista 360°</span>
+              </button>
             </div>
 
             <div class="relative rounded-xl bg-gradient-to-br from-sky-50 via-stone-50 to-amber-50/60 border border-stone-200 overflow-hidden p-2">
@@ -1132,6 +1134,9 @@
                   <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-semibold" data-i18n="intl.kedge.impact">
                     ✨ Valor en empresa: Agilidad para liderar proyectos con equipos multiculturales en inglés.
                   </div>
+                  <button type="button" data-open-360="kedge" class="w-full py-2 px-3 rounded-xl bg-stone-900 hover:bg-amber-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-sm">
+                    <span>🌐</span><span data-i18n="intl.kedge.btn360">Explorar Bordeaux 360°</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1184,6 +1189,9 @@
                     <strong class="text-stone-900 block mb-1" data-i18n="intl.irlanda.c2t">Competencias Adquiridas</strong>
                     <p class="text-stone-600" data-i18n="intl.irlanda.c2d">Autonomía personal, comunicación fluida en inglés profesional y rápida adaptación intercultural.</p>
                   </div>
+                  <button type="button" data-open-360="irlanda" class="w-full py-2 px-3 rounded-xl bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-sm">
+                    <span>🌐</span><span data-i18n="intl.irlanda.btn360">Explorar Bray &amp; Dublín 360°</span>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1555,6 +1563,58 @@
     </div>
   </div>
 
+  <!-- MODAL EXPLORADOR 360° DE CIUDAD -->
+  <div id="city-360-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Explorador 360 grados">
+    <div class="modal-dialog !max-w-4xl overflow-hidden bg-stone-950 text-white border-stone-800">
+      <!-- HUD Superior -->
+      <div class="p-4 border-b border-stone-800 flex flex-wrap items-center justify-between gap-2 bg-stone-900">
+        <div class="flex items-center gap-3">
+          <span id="pano-city-flag" class="text-2xl">🇮🇪</span>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 id="pano-city-title" class="text-base font-extrabold text-white">Bray &amp; Dublín · Vista 360°</h3>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold">360° PANORAMA</span>
+            </div>
+            <p id="pano-city-coords" class="text-[11px] font-mono text-stone-400">53.2026° N, 6.0975° W · Seafront &amp; Bray Head</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="pano-compass-badge" class="px-2.5 py-1 rounded-lg bg-stone-800 border border-stone-700 text-[11px] font-mono text-amber-400">🧭 0° N</span>
+          <button id="pano-toggle-spin-btn" type="button" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 border border-stone-700 text-[11px] font-semibold text-stone-200 cursor-pointer">⏸ Pausar</button>
+          <button id="pano-close-btn" type="button" class="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Visor Panorámico Arrastrable 360° -->
+      <div id="pano-viewport" class="relative w-full h-[340px] sm:h-[390px] overflow-hidden select-none cursor-grab active:cursor-grabbing bg-stone-900" style="background-repeat: repeat-x; background-size: auto 100%; background-position: 0px center;">
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-stone-950/35 pointer-events-none"></div>
+
+        <!-- Hotspots flotantes de la ciudad -->
+        <div id="pano-hotspots" class="absolute bottom-4 left-4 right-4 flex flex-wrap gap-2 pointer-events-none"></div>
+
+        <!-- Instrucción sutil -->
+        <div id="pano-drag-hint" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/60 backdrop-blur-sm border border-white/15 text-[11px] text-stone-200 pointer-events-none">
+          ↔️ Arrastra horizontalmente para girar 360°
+        </div>
+      </div>
+
+      <!-- Barra Inferior: Selector de Ciudad + Street View Real -->
+      <div class="p-3.5 bg-stone-900 border-t border-stone-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" class="pano-city-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:border-amber-500 cursor-pointer" data-pano-city="irlanda">🇮🇪 Bray &amp; Dublín</button>
+          <button type="button" class="pano-city-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:border-amber-500 cursor-pointer" data-pano-city="kedge">🇫🇷 Bordeaux</button>
+          <button type="button" class="pano-city-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:border-amber-500 cursor-pointer" data-pano-city="madrid">🇪🇸 Madrid</button>
+        </div>
+
+        <a id="pano-streetview-link" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=53.2026,-6.0975" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-md transition-colors">
+          <span>🗺️</span><span id="pano-sv-label">Abrir Google Street View 360° Real ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <script>
     let CURRENT_LANG = 'es';
 
@@ -1655,6 +1715,9 @@
         'intl.map.hint': '📍 Haz clic en un destino del mapa',
         'intl.map.region': 'Europa Occidental',
         'intl.btn.irlanda': 'IRLANDA · 1.450 KM',
+        'intl.btn.360': 'Vista 360°',
+        'intl.kedge.btn360': 'Explorar Bordeaux 360°',
+        'intl.irlanda.btn360': 'Explorar Bray & Dublín 360°',
         'intl.kedge.title': 'KEDGE Business School (Triple Corona)',
         'intl.kedge.gpa': 'Nota Media: 8,63 / 10',
         'intl.carousel.hint': 'Usa las flechas para cambiar de foto o pulsa en la imagen para ampliar.',
@@ -1829,6 +1892,9 @@
         'intl.map.hint': '📍 Click a destination pin on the map',
         'intl.map.region': 'Western Europe',
         'intl.btn.irlanda': 'IRELAND · 1,450 KM',
+        'intl.btn.360': '360° View',
+        'intl.kedge.btn360': 'Explore Bordeaux 360°',
+        'intl.irlanda.btn360': 'Explore Bray & Dublin 360°',
         'intl.kedge.title': 'KEDGE Business School (Triple Crown)',
         'intl.kedge.gpa': 'GPA: 8.63 / 10',
         'intl.carousel.hint': 'Use arrows to browse photos or click an image to enlarge.',
@@ -1926,6 +1992,7 @@
       initMultiPageRouter();
       initExperienceTabs();
       initInternationalMap();
+      initCity360Explorer();
       initImageZoomLightbox();
       initKedgeCarousel();
       initImmersionCarousel();
@@ -2076,6 +2143,156 @@
         });
       }
       triggers.forEach(el => el.addEventListener('click', () => selectDestination(el.getAttribute('data-intl-target'))));
+    }
+
+    function initCity360Explorer() {
+      const modal = document.getElementById('city-360-modal');
+      const closeBtn = document.getElementById('pano-close-btn');
+      const viewport = document.getElementById('pano-viewport');
+      const flagEl = document.getElementById('pano-city-flag');
+      const titleEl = document.getElementById('pano-city-title');
+      const coordsEl = document.getElementById('pano-city-coords');
+      const compassEl = document.getElementById('pano-compass-badge');
+      const hotspotsEl = document.getElementById('pano-hotspots');
+      const dragHintEl = document.getElementById('pano-drag-hint');
+      const spinBtn = document.getElementById('pano-toggle-spin-btn');
+      const svLink = document.getElementById('pano-streetview-link');
+      const svLabel = document.getElementById('pano-sv-label');
+      if (!modal || !viewport) return;
+
+      const CITIES = {
+        irlanda: {
+          flag: '🇮🇪',
+          title_es: 'Bray & Dublín · Vista 360°',
+          title_en: 'Bray & Dublin · 360° View',
+          coords: '53.2026° N, 6.0975° W · Bray Seafront & Dublin Bay',
+          img: 'images/inmersion.jpg',
+          svUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=53.2026,-6.0975',
+          hotspots_es: ['📍 Bray Promenade', '🏔️ Bray Head Cliff Walk', '🏫 Interway Immersion', '🚆 30 min a Dublín'],
+          hotspots_en: ['📍 Bray Promenade', '🏔️ Bray Head Cliff Walk', '🏫 Interway Immersion', '🚆 30 min to Dublin']
+        },
+        kedge: {
+          flag: '🇫🇷',
+          title_es: 'Bordeaux · Vista 360°',
+          title_en: 'Bordeaux · 360° View',
+          coords: '44.8414° N, 0.5697° W · KEDGE & Place de la Bourse',
+          img: 'images/foto_kedge.jpg',
+          svUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=44.8414,-0.5697',
+          hotspots_es: ['🎓 KEDGE Business School', '🌊 Miroir d’Eau & Garonne', '🏆 Triple Corona (8,63/10)'],
+          hotspots_en: ['🎓 KEDGE Business School', '🌊 Miroir d’Eau & Garonne', '🏆 Triple Crown (8.63/10)']
+        },
+        madrid: {
+          flag: '🇪🇸',
+          title_es: 'Madrid · Vista 360°',
+          title_en: 'Madrid · 360° View',
+          coords: '40.4203° N, 3.7058° W · ESIC & Centro Financiero',
+          img: 'images/esic.png',
+          svUrl: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.4203,-3.7058',
+          hotspots_es: ['🎓 ESIC University', '💼 Carrefour · Campofrío · ECI', '📍 Base Profesional'],
+          hotspots_en: ['🎓 ESIC University', '💼 Carrefour · Campofrío · ECI', '📍 Home Base']
+        }
+      };
+
+      let panX = 0;
+      let isAutoSpin = true;
+      let isDragging = false;
+      let lastPointerX = 0;
+      let animId = null;
+
+      function updateCompass() {
+        if (!compassEl) return;
+        const deg = (((Math.round(-panX / 3) % 360) + 360) % 360);
+        const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        const dir = dirs[Math.round(deg / 45) % 8];
+        compassEl.textContent = `🧭 ${deg}° ${dir}`;
+      }
+
+      function tick() {
+        if (modal.classList.contains('active') && isAutoSpin && !isDragging) {
+          panX -= 0.45;
+          viewport.style.backgroundPositionX = `${panX}px`;
+          updateCompass();
+        }
+        animId = requestAnimationFrame(tick);
+      }
+
+      function loadCity(cityKey) {
+        const c = CITIES[cityKey] || CITIES.irlanda;
+        flagEl.textContent = c.flag;
+        titleEl.textContent = CURRENT_LANG === 'en' ? c.title_en : c.title_es;
+        coordsEl.textContent = c.coords;
+        viewport.style.backgroundImage = `url('${c.img}')`;
+        svLink.href = c.svUrl;
+        svLabel.textContent = CURRENT_LANG === 'en' ? 'Open Real Google Street View 360° ↗' : 'Abrir Google Street View 360° Real ↗';
+        dragHintEl.textContent = CURRENT_LANG === 'en' ? '↔️ Drag horizontally to rotate 360°' : '↔️ Arrastra horizontalmente para girar 360°';
+        spinBtn.textContent = isAutoSpin ? (CURRENT_LANG === 'en' ? '⏸ Pause' : '⏸ Pausar') : (CURRENT_LANG === 'en' ? '▶ Auto-Spin' : '▶ Auto-Giro');
+
+        const hs = CURRENT_LANG === 'en' ? c.hotspots_en : c.hotspots_es;
+        hotspotsEl.innerHTML = hs.map(h => `<span class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[11px] font-semibold text-white">${h}</span>`).join('');
+
+        document.querySelectorAll('.pano-city-btn').forEach(b => {
+          const active = b.getAttribute('data-pano-city') === cityKey;
+          b.className = active
+            ? 'pano-city-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-500 bg-amber-600 text-white cursor-pointer'
+            : 'pano-city-btn px-3 py-1.5 rounded-lg text-xs font-bold border border-stone-700 bg-stone-800 text-stone-200 hover:border-amber-500 cursor-pointer';
+        });
+      }
+
+      function open360(cityKey) {
+        loadCity(cityKey);
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        if (!animId) tick();
+      }
+
+      function close360() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-360]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          open360(btn.getAttribute('data-open-360'));
+        });
+      });
+
+      document.querySelectorAll('.pano-city-btn').forEach(btn => {
+        btn.addEventListener('click', () => loadCity(btn.getAttribute('data-pano-city')));
+      });
+
+      if (spinBtn) {
+        spinBtn.addEventListener('click', () => {
+          isAutoSpin = !isAutoSpin;
+          spinBtn.textContent = isAutoSpin ? (CURRENT_LANG === 'en' ? '⏸ Pause' : '⏸ Pausar') : (CURRENT_LANG === 'en' ? '▶ Auto-Spin' : '▶ Auto-Giro');
+        });
+      }
+
+      viewport.addEventListener('mousedown', (e) => { isDragging = true; lastPointerX = e.clientX; });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - lastPointerX;
+        lastPointerX = e.clientX;
+        panX += dx * 1.4;
+        viewport.style.backgroundPositionX = `${panX}px`;
+        updateCompass();
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+
+      viewport.addEventListener('touchstart', (e) => { isDragging = true; lastPointerX = e.touches[0].clientX; }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging || !e.touches.length) return;
+        const dx = e.touches[0].clientX - lastPointerX;
+        lastPointerX = e.touches[0].clientX;
+        panX += dx * 1.4;
+        viewport.style.backgroundPositionX = `${panX}px`;
+        updateCompass();
+      }, { passive: true });
+      window.addEventListener('touchend', () => { isDragging = false; });
+
+      if (closeBtn) closeBtn.addEventListener('click', close360);
+      modal.addEventListener('click', (e) => { if (e.target === modal) close360(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('active')) close360(); });
     }
 
     function initImageZoomLightbox() {
