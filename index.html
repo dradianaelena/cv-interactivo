@@ -4,7 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Diana Elena Draguna | ADE & Data Science · Portfolio Interactivo</title>
-  <meta name="description" content="Portfolio interactivo de Diana Elena Draguna. Doble Grado en ADE y Data Science. Automatización Python, Controlling SAP, Power BI, Azure IA y perfil internacional.">
+  <meta name="description" content="Diana Elena Draguna · Doble Grado en ADE & Data Science. Automatización Python, Controlling SAP, Power BI, Azure IA y perfil internacional.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Diana Elena Draguna | ADE & Data Science">
+  <meta property="og:description" content="Rigor financiero y visión de negocio conectados con Python, Power BI y Data Science.">
+  <meta property="og:image" content="images/foto_cv.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Diana Elena Draguna",
+    "jobTitle": "Business & Data Analytics",
+    "email": "mailto:dragunadianaelena@gmail.com",
+    "url": "https://www.linkedin.com/in/dianaelenadraguna",
+    "address": { "@type": "PostalAddress", "addressLocality": "Madrid", "addressCountry": "ES" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "ESIC University" },
+      { "@type": "CollegeOrUniversity", "name": "KEDGE Business School" }
+    ],
+    "knowsLanguage": ["es", "ro", "en"],
+    "knowsAbout": ["Python", "Data Science", "Power BI", "SAP ERP", "Controlling", "Microsoft Azure", "Business Analysis"]
+  }
+  </script>
 
   <!-- Favicon SVG -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23b45309'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='15' fill='white'>DD</text></svg>">
@@ -17,6 +39,7 @@
         extend: {
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           colors: {
@@ -38,14 +61,15 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
-       DIANA ELENA DRAGUNA — PORTFOLIO 1280x832 MULTI-PÁGINA (MODO DÍA)
+       DIANA ELENA DRAGUNA — PORTFOLIO 1280x832 BILINGÜE (MODO DÍA)
        ========================================================================== */
     :root {
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
       --font-mono: 'JetBrains Mono', monospace;
       --bg-page: #faf8f5;
       --bg-page-subtle: #f4efe8;
@@ -74,7 +98,13 @@
       min-height: 100vh;
     }
 
-    /* Fondo ambiental sutil */
+    .serif-accent {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
     .ambient-glow-1 {
       position: fixed;
       top: -8%;
@@ -97,7 +127,6 @@
       z-index: 0;
     }
 
-    /* Glassmorphism cálido de día */
     .glass-panel {
       background: var(--bg-card);
       backdrop-filter: blur(14px);
@@ -114,13 +143,23 @@
     }
 
     .glass-nav {
-      background: rgba(250, 248, 245, 0.92);
+      background: rgba(250, 248, 245, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-color);
     }
 
-    /* Sistema Multi-Página (Escala 1280x832 Proyector) */
+    /* Barra de progreso superior */
+    #top-progress-bar {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: linear-gradient(90deg, #b45309, #0f766e);
+      transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Sistema Multi-Página */
     .page-view {
       display: none;
       animation: pageFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
@@ -137,9 +176,9 @@
 
     .nav-tab {
       position: relative;
-      padding: 0.4rem 0.75rem;
-      border-radius: 0.625rem;
-      font-size: 0.8125rem;
+      padding: 0.38rem 0.68rem;
+      border-radius: 0.6rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #57534e;
       transition: all 0.2s ease;
@@ -158,7 +197,32 @@
       box-shadow: 0 4px 12px -2px rgba(180, 83, 9, 0.35);
     }
 
-    /* Logos corporativos integrados */
+    /* Switcher ES / EN */
+    .lang-seg {
+      display: inline-flex;
+      border: 1px solid rgba(214, 207, 194, 0.9);
+      border-radius: 9999px;
+      padding: 2px;
+      background: #ffffff;
+    }
+
+    .lang-btn {
+      padding: 3px 9px;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #78716c;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: #1c1917;
+      color: #ffffff;
+    }
+
+    /* Logos corporativos */
     .brand-logo-box {
       background: #ffffff;
       border: 1px solid rgba(214, 207, 194, 0.85);
@@ -171,7 +235,7 @@
     }
 
     .brand-logo-box img {
-      max-height: 28px;
+      max-height: 26px;
       width: auto;
       object-fit: contain;
     }
@@ -239,7 +303,7 @@
     }
 
     .map-pin:hover {
-      transform: scale(1.12);
+      transform: scale(1.1);
     }
 
     .map-route-dash {
@@ -272,7 +336,6 @@
       display: grid;
     }
 
-    /* Tabs de Internacional */
     .intl-panel {
       display: none;
       animation: pageFadeIn 0.28s ease;
@@ -426,8 +489,6 @@
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Scrollbars sutiles */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(120, 113, 108, 0.3); border-radius: 9999px; }
@@ -439,10 +500,10 @@
   <div class="ambient-glow-2"></div>
 
   <!-- ==========================================================================
-       BARRA DE NAVEGACIÓN SUPERIOR (OPTIMIZADA PARA PROYECTOR 1280x832)
+       BARRA DE NAVEGACIÓN SUPERIOR (1280x832 · SOLO MODO DÍA · ES / EN)
        ========================================================================== -->
-  <header class="glass-nav sticky top-0 z-40 h-14">
-    <div class="max-w-[1220px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-3">
+  <header class="glass-nav sticky top-0 z-40 h-14 relative">
+    <div class="max-w-[1220px] mx-auto px-4 sm:px-6 h-full flex items-center justify-between gap-2">
       
       <!-- Marca Personal -->
       <button type="button" data-page-target="inicio" class="flex items-center gap-2.5 group text-left cursor-pointer">
@@ -451,26 +512,31 @@
         </div>
         <div class="leading-tight">
           <span class="font-bold text-sm text-stone-900 block">Diana Elena Draguna</span>
-          <span class="text-[10px] font-mono text-amber-700 font-semibold block">ADE &amp; Data Science</span>
+          <span class="text-[10px] font-mono text-amber-700 font-semibold block" data-i18n="brand.sub">ADE &amp; Data Science</span>
         </div>
       </button>
 
-      <!-- Navegación Multi-Página (Escritorio / Proyector 1280px) -->
-      <nav class="hidden lg:flex items-center gap-1" aria-label="Páginas del Portfolio">
-        <button type="button" class="nav-tab active" data-page-target="inicio">Inicio</button>
-        <button type="button" class="nav-tab" data-page-target="experiencia">Experiencia</button>
-        <button type="button" class="nav-tab" data-page-target="habilidades">Habilidades</button>
-        <button type="button" class="nav-tab" data-page-target="internacional">Internacional</button>
-        <button type="button" class="nav-tab" data-page-target="educacion">Educación &amp; TFG</button>
-        <button type="button" class="nav-tab" data-page-target="liderazgo">Liderazgo</button>
-        <button type="button" class="nav-tab" data-page-target="contacto">Contacto</button>
+      <!-- Navegación Multi-Página -->
+      <nav class="hidden lg:flex items-center gap-0.5" aria-label="Portfolio">
+        <button type="button" class="nav-tab active" data-page-target="inicio" data-i18n="nav.inicio">Inicio</button>
+        <button type="button" class="nav-tab" data-page-target="experiencia" data-i18n="nav.experiencia">Experiencia</button>
+        <button type="button" class="nav-tab" data-page-target="habilidades" data-i18n="nav.habilidades">Habilidades</button>
+        <button type="button" class="nav-tab" data-page-target="internacional" data-i18n="nav.internacional">Internacional</button>
+        <button type="button" class="nav-tab" data-page-target="educacion" data-i18n="nav.educacion">Educación &amp; TFG</button>
+        <button type="button" class="nav-tab" data-page-target="liderazgo" data-i18n="nav.liderazgo">Liderazgo</button>
+        <button type="button" class="nav-tab" data-page-target="contacto" data-i18n="nav.contacto">Contacto</button>
       </nav>
 
-      <!-- Botón CV + Menú Móvil -->
+      <!-- Idioma ES/EN + Descargar CV + Móvil -->
       <div class="flex items-center gap-2">
-        <a href="cv%20antigravity%20.pdf" download="CV_Diana_Elena_Draguna.pdf" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-stone-900 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition-colors">
+        <div class="lang-seg" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+
+        <a href="cv%20antigravity%20.pdf" download="CV_Diana_Elena_Draguna.pdf" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-amber-700 text-white text-xs font-semibold shadow-sm transition-colors">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          <span>Descargar CV</span>
+          <span data-i18n="btn.cv">Descargar CV</span>
         </a>
 
         <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" class="lg:hidden p-2 rounded-lg border border-stone-200 text-stone-700 hover:bg-stone-100">
@@ -479,20 +545,23 @@
       </div>
     </div>
 
+    <!-- Barra de progreso de página -->
+    <div id="top-progress-bar" style="width: 14.28%;"></div>
+
     <!-- Menú Desplegable Móvil -->
     <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-stone-200 px-4 py-3 grid grid-cols-2 gap-1.5 shadow-lg">
-      <button type="button" class="nav-tab text-left active" data-page-target="inicio">Inicio</button>
-      <button type="button" class="nav-tab text-left" data-page-target="experiencia">Experiencia</button>
-      <button type="button" class="nav-tab text-left" data-page-target="habilidades">Habilidades</button>
-      <button type="button" class="nav-tab text-left" data-page-target="internacional">Internacional</button>
-      <button type="button" class="nav-tab text-left" data-page-target="educacion">Educación &amp; TFG</button>
-      <button type="button" class="nav-tab text-left" data-page-target="liderazgo">Liderazgo</button>
-      <button type="button" class="nav-tab text-left col-span-2" data-page-target="contacto">Contacto &amp; QR</button>
+      <button type="button" class="nav-tab text-left active" data-page-target="inicio" data-i18n="nav.inicio">Inicio</button>
+      <button type="button" class="nav-tab text-left" data-page-target="experiencia" data-i18n="nav.experiencia">Experiencia</button>
+      <button type="button" class="nav-tab text-left" data-page-target="habilidades" data-i18n="nav.habilidades">Habilidades</button>
+      <button type="button" class="nav-tab text-left" data-page-target="internacional" data-i18n="nav.internacional">Internacional</button>
+      <button type="button" class="nav-tab text-left" data-page-target="educacion" data-i18n="nav.educacion">Educación &amp; TFG</button>
+      <button type="button" class="nav-tab text-left" data-page-target="liderazgo" data-i18n="nav.liderazgo">Liderazgo</button>
+      <button type="button" class="nav-tab text-left col-span-2" data-page-target="contacto" data-i18n="nav.contacto">Contacto</button>
     </div>
   </header>
 
   <!-- ==========================================================================
-       CONTENEDOR PRINCIPAL (AJUSTADO A ESCALA 1280x832 PARA PROYECTOR)
+       CONTENEDOR PRINCIPAL (ESCALA 1280x832)
        ========================================================================== -->
   <main class="relative z-10 max-w-[1220px] mx-auto px-4 sm:px-6 py-5">
 
@@ -500,81 +569,83 @@
          PÁGINA 1: INICIO / PRESENTACIÓN EJECUTIVA
          ======================================================================== -->
     <section id="page-inicio" class="page-view active" data-page="inicio">
-      <div class="glass-panel rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+      <div class="glass-panel rounded-2xl p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
         
-        <!-- Columna Izquierda: Perfil & Propuesta de Valor (6 cols) -->
         <div class="lg:col-span-6 space-y-4">
           <div class="flex items-center gap-4">
             <div class="w-20 h-20 rounded-2xl overflow-hidden border-2 border-amber-600/30 shadow-md flex-shrink-0">
               <img src="images/foto_cv.jpg" alt="Diana Elena Draguna" data-caption="Diana Elena Draguna · Doble Grado en ADE & Data Science" class="zoomable-photo w-full h-full object-cover">
             </div>
             <div>
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold mb-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
-                <span>Perfil Híbrido · Negocio + Datos</span>
+              <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span data-i18n="hero.status">Disponible · Incorporación Inmediata</span>
               </div>
               <h1 class="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight leading-tight">
                 Diana Elena Draguna
               </h1>
-              <p class="text-xs sm:text-sm font-semibold text-stone-600">
+              <p class="text-xs sm:text-sm font-semibold text-stone-600" data-i18n="hero.degree">
                 Doble Grado en ADE &amp; Data Science · ESIC University
               </p>
             </div>
           </div>
 
-          <p class="text-sm text-stone-700 leading-relaxed">
-            Conecto el rigor financiero y estratégico de la empresa con la automatización en <strong class="text-stone-900">Python</strong>, el análisis en <strong class="text-stone-900">SAP &amp; Power BI</strong> y los modelos predictivos. Perfil ordenado, resolutivo y con proyección internacional.
+          <h2 class="text-xl sm:text-2xl font-bold text-stone-900 leading-snug" data-i18n="hero.headline">
+            Rigor financiero y visión de negocio, <span class="serif-accent text-amber-700 text-2xl sm:text-3xl">escalados con datos.</span>
+          </h2>
+
+          <p class="text-xs sm:text-sm text-stone-700 leading-relaxed" data-i18n="hero.pitch">
+            Conecto la estrategia empresarial y el controlling con la automatización en <strong>Python</strong>, el análisis en <strong>SAP &amp; Power BI</strong> y modelos predictivos. Perfil ordenado, resolutivo y con proyección internacional.
           </p>
 
           <!-- 3 KPIs de Impacto -->
           <div class="grid grid-cols-3 gap-3">
             <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-center">
               <span class="text-xl font-extrabold text-amber-700 block">-85%</span>
-              <span class="text-[11px] font-semibold text-stone-700 block">Tiempo manual</span>
-              <span class="text-[10px] text-stone-500">6 procesos Python</span>
+              <span class="text-[11px] font-semibold text-stone-700 block" data-i18n="kpi.1.title">Tiempo manual</span>
+              <span class="text-[10px] text-stone-500" data-i18n="kpi.1.sub">6 procesos Python</span>
             </div>
             <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200/80 text-center">
               <span class="text-xl font-extrabold text-teal-700 block">8,63</span>
-              <span class="text-[11px] font-semibold text-stone-700 block">Nota KEDGE</span>
-              <span class="text-[10px] text-stone-500">Erasmus Bordeaux</span>
+              <span class="text-[11px] font-semibold text-stone-700 block" data-i18n="kpi.2.title">Nota KEDGE</span>
+              <span class="text-[10px] text-stone-500" data-i18n="kpi.2.sub">Erasmus Bordeaux</span>
             </div>
             <div class="p-3 rounded-xl bg-stone-100 border border-stone-200 text-center">
               <span class="text-xl font-extrabold text-stone-900 block">5</span>
-              <span class="text-[11px] font-semibold text-stone-700 block">Certificaciones</span>
+              <span class="text-[11px] font-semibold text-stone-700 block" data-i18n="kpi.3.title">Certificaciones</span>
               <span class="text-[10px] text-stone-500">Azure, GA4, BI</span>
             </div>
           </div>
 
           <!-- Contacto Rápido -->
-          <div class="flex flex-wrap items-center gap-3 text-xs text-stone-600 pt-1">
+          <div class="flex flex-wrap items-center gap-3 text-xs text-stone-600 pt-0.5">
             <span>📍 Madrid</span>
             <span>•</span>
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-700 hover:underline" title="Abrir Gmail para escribir">✉️ dragunadianaelena@gmail.com</a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-700 hover:underline">✉️ dragunadianaelena@gmail.com</a>
             <span>•</span>
             <button type="button" class="copy-phone-btn font-semibold hover:text-amber-700 cursor-pointer">📞 +34 680 19 84 67</button>
           </div>
 
-          <!-- Accesos Rápidos a Páginas -->
-          <div class="pt-1 flex flex-wrap gap-2">
-            <button type="button" data-page-target="experiencia" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
+          <!-- Accesos Rápidos -->
+          <div class="pt-0.5 flex flex-wrap gap-2">
+            <button type="button" data-page-target="experiencia" class="px-4 py-2 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition-all cursor-pointer" data-i18n="hero.cta1">
               Explorar Experiencia →
             </button>
-            <button type="button" data-page-target="internacional" class="px-4 py-2 rounded-xl bg-white border border-stone-300 hover:border-amber-600 text-stone-800 text-xs font-bold transition-all cursor-pointer">
-              🌍 Ver Mapa Internacional
+            <button type="button" data-page-target="internacional" class="px-4 py-2 rounded-xl bg-white border border-stone-300 hover:border-amber-600 text-stone-800 text-xs font-bold transition-all cursor-pointer" data-i18n="hero.cta2">
+              🌍 Mapa Internacional
             </button>
-            <button type="button" data-page-target="educacion" class="px-4 py-2 rounded-xl bg-white border border-stone-300 hover:border-amber-600 text-stone-800 text-xs font-bold transition-all cursor-pointer">
+            <button type="button" data-page-target="educacion" class="px-4 py-2 rounded-xl bg-white border border-stone-300 hover:border-amber-600 text-stone-800 text-xs font-bold transition-all cursor-pointer" data-i18n="hero.cta3">
               🎓 TFG Amazon
             </button>
           </div>
         </div>
 
-        <!-- Columna Derecha: Elevator Pitch 16:9 + Tarjetas de Navegación (6 cols) -->
-        <div class="lg:col-span-6 space-y-4">
-          <div class="bg-stone-900 p-3 rounded-2xl border border-stone-800 shadow-lg space-y-2.5">
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="bg-stone-900 p-3 rounded-2xl border border-stone-800 shadow-lg space-y-2">
             <div class="flex items-center justify-between px-1">
               <span class="text-[11px] font-mono font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                Elevator Pitch · Presentación (16:9)
+                <span data-i18n="hero.video.label">Elevator Pitch · Presentación (16:9)</span>
               </span>
               <span class="text-[10px] font-mono text-stone-400">Diana Elena Draguna</span>
             </div>
@@ -582,7 +653,6 @@
             <div class="video-container-custom relative bg-stone-950 rounded-xl overflow-hidden aspect-video border border-stone-800">
               <video id="hero-intro-video" class="w-full h-full object-cover" poster="images/poster_elevator_pitch.jpg" preload="metadata" playsinline controls>
                 <source src="video/elevator_pitch.mp4" type="video/mp4">
-                Tu navegador no soporta el formato de vídeo.
               </video>
               <button type="button" class="video-play-overlay-btn absolute inset-0 m-auto w-14 h-14 rounded-full bg-amber-700/85 hover:bg-amber-600 text-white flex items-center justify-center shadow-xl backdrop-blur-sm transition-all hover:scale-110 cursor-pointer z-10" aria-label="Reproducir Elevator Pitch">
                 <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -590,18 +660,17 @@
             </div>
           </div>
 
-          <!-- Índice Visual de Páginas -->
           <div class="grid grid-cols-3 gap-2.5">
             <button type="button" data-page-target="experiencia" class="p-2.5 rounded-xl bg-white border border-stone-200 hover:border-amber-600 text-left transition-all cursor-pointer">
-              <span class="text-[10px] font-mono text-amber-700 font-bold block">02 / EMPRESAS</span>
+              <span class="text-[10px] font-mono text-amber-700 font-bold block" data-i18n="card.exp.tag">02 / EMPRESAS</span>
               <span class="text-xs font-bold text-stone-900">Carrefour, Campofrío, ECI</span>
             </button>
             <button type="button" data-page-target="habilidades" class="p-2.5 rounded-xl bg-white border border-stone-200 hover:border-teal-600 text-left transition-all cursor-pointer">
-              <span class="text-[10px] font-mono text-teal-700 font-bold block">03 / TECH &amp; IA</span>
+              <span class="text-[10px] font-mono text-teal-700 font-bold block" data-i18n="card.hab.tag">03 / TECH &amp; IA</span>
               <span class="text-xs font-bold text-stone-900">Python, Power BI, SAP</span>
             </button>
             <button type="button" data-page-target="contacto" class="p-2.5 rounded-xl bg-white border border-stone-200 hover:border-amber-600 text-left transition-all cursor-pointer">
-              <span class="text-[10px] font-mono text-stone-600 font-bold block">07 / DIRECTO</span>
+              <span class="text-[10px] font-mono text-stone-600 font-bold block" data-i18n="card.con.tag">07 / DIRECTO</span>
               <span class="text-xs font-bold text-stone-900">WhatsApp QR &amp; Gmail</span>
             </button>
           </div>
@@ -610,16 +679,14 @@
     </section>
 
     <!-- ========================================================================
-         PÁGINA 2: EXPERIENCIA & PROYECTOS (CON LOGOS Y SELECTOR DE EMPRESA)
+         PÁGINA 2: EXPERIENCIA & PROYECTOS
          ======================================================================== -->
     <section id="page-experiencia" class="page-view" data-page="experiencia">
       <div class="space-y-4">
-        
-        <!-- Cabecera + Selector de Empresa con Logos -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-700">02 · Trayectoria Corporativa</span>
-            <h2 class="text-2xl font-extrabold text-stone-900">Experiencia Profesional &amp; Proyectos</h2>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-700" data-i18n="exp.eyebrow">02 · Trayectoria Corporativa</span>
+            <h2 class="text-2xl font-extrabold text-stone-900" data-i18n="exp.title">Experiencia Profesional &amp; Proyectos</h2>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
@@ -643,7 +710,7 @@
               <div class="brand-logo-box !p-1 !rounded-md"><img src="images/logo_corteingles.png" alt="Logo El Corte Inglés" class="!max-h-5"></div>
               <div class="text-left hidden sm:block">
                 <span class="text-xs font-bold text-stone-900 block leading-none">El Corte Inglés</span>
-                <span class="text-[10px] text-stone-500">Analista TI</span>
+                <span class="text-[10px] text-stone-500" data-i18n="exp.eci.short">Analista TI</span>
               </div>
             </button>
           </div>
@@ -657,29 +724,29 @@
                 <div class="brand-logo-box"><img src="images/logo_carrefour.png" alt="Logo Carrefour"></div>
                 <div>
                   <span class="text-[11px] font-mono font-bold text-amber-700 uppercase">Centros Comerciales Carrefour</span>
-                  <h3 class="text-lg sm:text-xl font-bold text-stone-900">Beca Captación Servicios Financieros</h3>
+                  <h3 class="text-lg sm:text-xl font-bold text-stone-900" data-i18n="exp.carrefour.role">Beca Captación Servicios Financieros</h3>
                 </div>
               </div>
               <span class="text-[11px] px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold border border-stone-200 whitespace-nowrap">2026 · Madrid</span>
             </div>
 
             <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
-              <p class="text-xs sm:text-sm text-stone-800 leading-relaxed">
+              <p class="text-xs sm:text-sm text-stone-800 leading-relaxed" data-i18n="exp.carrefour.impact">
                 <strong class="text-amber-800">Impacto destacado:</strong> Automaticé por iniciativa propia <strong>6 procesos diarios de reporting comercial</strong> en <strong>Python (Spyder / Pandas)</strong>, reduciendo un <strong>85% el tiempo manual</strong> y eliminando errores de volcado.
               </p>
             </div>
 
             <ul class="space-y-2 text-xs sm:text-sm text-stone-700">
-              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>Reporting Carrefour PASS:</strong> Consolidación de altas de clientes, volumen financiado y seguimiento de campañas comerciales.</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>Análisis de Comportamiento:</strong> Estudio cuantitativo de patrones de consumo para optimizar estrategias de captación.</span></li>
-              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span><strong>Soporte Operativo a Hipermercados:</strong> Elaboración de guías y materiales formativos ejecutivos para los gestores de tienda.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span data-i18n="exp.carrefour.b1"><strong>Reporting Carrefour PASS:</strong> Consolidación de altas de clientes, volumen financiado y seguimiento de campañas comerciales.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span data-i18n="exp.carrefour.b2"><strong>Análisis de Comportamiento:</strong> Estudio cuantitativo de patrones de consumo para optimizar estrategias de captación.</span></li>
+              <li class="flex items-start gap-2"><span class="text-amber-600 font-bold">•</span><span data-i18n="exp.carrefour.b3"><strong>Soporte Operativo a Hipermercados:</strong> Elaboración de guías y materiales formativos ejecutivos para los gestores de tienda.</span></li>
             </ul>
 
             <div class="rounded-xl border border-stone-200 bg-white flex items-center gap-3 p-2 group">
               <img src="images/carrefour.png" alt="Carrefour PASS Reporting" data-caption="Carrefour · Beca Captación FF&SS y Automatización con Python" class="zoomable-photo w-16 h-12 rounded-lg object-cover flex-shrink-0">
               <div class="flex-1 min-w-0">
-                <span class="text-xs font-bold text-stone-900 block">Evidencia Carrefour PASS</span>
-                <span class="text-[11px] text-amber-700 font-semibold cursor-pointer">🔍 Pulsar para ampliar fotografía</span>
+                <span class="text-xs font-bold text-stone-900 block" data-i18n="exp.carrefour.photo_t">Evidencia Carrefour PASS</span>
+                <span class="text-[11px] text-amber-700 font-semibold cursor-pointer" data-i18n="zoom.hint">🔍 Pulsar para ampliar fotografía</span>
               </div>
             </div>
           </div>
@@ -689,9 +756,9 @@
               <div class="flex items-center justify-between px-1">
                 <span class="text-[11px] font-mono font-bold text-amber-400 uppercase flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                  Vídeo Proyecto Destacado (16:9)
+                  <span data-i18n="exp.video.label">Vídeo Proyecto Destacado (16:9)</span>
                 </span>
-                <span class="text-[10px] font-mono text-stone-400">Reporting &amp; Toma de Decisiones</span>
+                <span class="text-[10px] font-mono text-stone-400" data-i18n="exp.video.sub">Reporting &amp; Toma de Decisiones</span>
               </div>
               <div class="video-container-custom relative bg-stone-950 rounded-xl overflow-hidden aspect-video border border-stone-800">
                 <video class="w-full h-full object-cover" poster="images/poster_proyecto.jpg" preload="metadata" playsinline controls>
@@ -701,7 +768,7 @@
                   <svg class="w-6 h-6 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </button>
               </div>
-              <p class="text-center text-[11px] text-stone-400">Presentación ejecutiva del cuadro de mando de reporting comercial.</p>
+              <p class="text-center text-[11px] text-stone-400" data-i18n="exp.video.cap">Presentación ejecutiva del cuadro de mando de reporting comercial.</p>
             </div>
           </div>
         </div>
@@ -713,7 +780,7 @@
               <img src="images/campofrio.jpg" alt="Campofrío Food Group" data-caption="Campofrío Food Group · Controlling Comercial, Márgenes y SAP" class="zoomable-photo w-full h-64 object-cover">
               <div class="p-3 text-center border-t border-stone-100 text-xs font-medium text-stone-600 flex items-center justify-center gap-2">
                 <span>Controlling Comercial · SAP &amp; IBIS</span>
-                <span class="text-amber-700 font-bold">🔍 Ampliar</span>
+                <span class="text-amber-700 font-bold" data-i18n="zoom.short">🔍 Ampliar</span>
               </div>
             </div>
           </div>
@@ -724,32 +791,32 @@
                 <div class="brand-logo-box"><img src="images/logo_campofrio.png" alt="Logo Campofrío"></div>
                 <div>
                   <span class="text-[11px] font-mono font-bold text-amber-700 uppercase">Campofrío Food Group</span>
-                  <h3 class="text-xl font-bold text-stone-900">Beca Controlling Área Comercial</h3>
+                  <h3 class="text-xl font-bold text-stone-900" data-i18n="exp.campofrio.role">Beca Controlling Área Comercial</h3>
                 </div>
               </div>
               <span class="text-[11px] px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold border border-stone-200 whitespace-nowrap">Sep 2025 - Feb 2026</span>
             </div>
 
-            <p class="text-sm text-stone-700 leading-relaxed">
+            <p class="text-sm text-stone-700 leading-relaxed" data-i18n="exp.campofrio.desc">
               Control de gestión financiera y comercial para canales de gran consumo (Retail, Foodservice y Exportación), garantizando la rentabilidad de acuerdos y el rigor en los cierres contables mensuales.
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                <strong class="text-stone-900 block mb-1">📊 Controlling de Rentabilidad</strong>
-                <p class="text-stone-600">Monitorización diaria de KPIs comerciales, márgenes brutos y netos, y política de descuentos por cliente.</p>
+                <strong class="text-stone-900 block mb-1" data-i18n="exp.campofrio.c1t">📊 Controlling de Rentabilidad</strong>
+                <p class="text-stone-600" data-i18n="exp.campofrio.c1d">Monitorización diaria de KPIs comerciales, márgenes brutos y netos, y política de descuentos por cliente.</p>
               </div>
               <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                <strong class="text-stone-900 block mb-1">⚙️ Cuadros de Mando SAP &amp; IBIS</strong>
-                <p class="text-stone-600">Integración de datos desde SAP ERP e IBIS Sales Intelligence en modelos avanzados de Excel.</p>
+                <strong class="text-stone-900 block mb-1" data-i18n="exp.campofrio.c2t">⚙️ Cuadros de Mando SAP &amp; IBIS</strong>
+                <p class="text-stone-600" data-i18n="exp.campofrio.c2d">Integración de datos desde SAP ERP e IBIS Sales Intelligence en modelos avanzados de Excel.</p>
               </div>
               <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                <strong class="text-stone-900 block mb-1">📑 Auditoría de Rappels</strong>
-                <p class="text-stone-600">Revisión de facturación de grandes cuentas y cálculo exacto de liquidaciones contractuales por volumen.</p>
+                <strong class="text-stone-900 block mb-1" data-i18n="exp.campofrio.c3t">📑 Auditoría de Rappels</strong>
+                <p class="text-stone-600" data-i18n="exp.campofrio.c3d">Revisión de facturación de grandes cuentas y cálculo exacto de liquidaciones contractuales por volumen.</p>
               </div>
               <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                <strong class="text-stone-900 block mb-1">🗓️ Cierres Contables Mensuales</strong>
-                <p class="text-stone-600">Validación de pedidos pendientes, facturas emitidas y periodificaciones para el cuadre contable.</p>
+                <strong class="text-stone-900 block mb-1" data-i18n="exp.campofrio.c4t">🗓️ Cierres Contables Mensuales</strong>
+                <p class="text-stone-600" data-i18n="exp.campofrio.c4d">Validación de pedidos pendientes, facturas emitidas y periodificaciones para el cuadre contable.</p>
               </div>
             </div>
           </div>
@@ -763,32 +830,32 @@
                 <div class="brand-logo-box"><img src="images/logo_corteingles.png" alt="Logo El Corte Inglés"></div>
                 <div>
                   <span class="text-[11px] font-mono font-bold text-amber-700 uppercase">Centros El Corte Inglés</span>
-                  <h3 class="text-xl font-bold text-stone-900">Beca Analista de Negocios (Negocio - TI)</h3>
+                  <h3 class="text-xl font-bold text-stone-900" data-i18n="exp.eci.role">Beca Analista de Negocios (Negocio - TI)</h3>
                 </div>
               </div>
               <span class="text-[11px] px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold border border-stone-200 whitespace-nowrap">Madrid, España</span>
             </div>
 
-            <p class="text-sm text-stone-700 leading-relaxed">
+            <p class="text-sm text-stone-700 leading-relaxed" data-i18n="exp.eci.desc">
               Puente funcional entre los objetivos estratégicos del área de negocio y el equipo técnico de desarrollo de software, optimizando procesos internos y analizando la demanda comercial.
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                <strong class="text-stone-900 block mb-1">🔗 Enlace Funcional Negocio - TI</strong>
-                <p class="text-stone-600">Traducción de necesidades comerciales en especificaciones funcionales y técnicas claras para desarrollo.</p>
+                <strong class="text-stone-900 block mb-1" data-i18n="exp.eci.c1t">🔗 Enlace Funcional Negocio - TI</strong>
+                <p class="text-stone-600" data-i18n="exp.eci.c1d">Traducción de necesidades comerciales en especificaciones funcionales y técnicas claras para desarrollo.</p>
               </div>
               <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                <strong class="text-stone-900 block mb-1">🗺️ Mapeo As-Is / To-Be</strong>
-                <p class="text-stone-600">Diagnóstico de flujos de trabajo actuales, detección de cuellos de botella y diseño de procesos optimizados.</p>
+                <strong class="text-stone-900 block mb-1" data-i18n="exp.eci.c2t">🗺️ Mapeo As-Is / To-Be</strong>
+                <p class="text-stone-600" data-i18n="exp.eci.c2d">Diagnóstico de flujos de trabajo actuales, detección de cuellos de botella y diseño de procesos optimizados.</p>
               </div>
               <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                <strong class="text-stone-900 block mb-1">✅ Pruebas de Aceptación (UAT)</strong>
-                <p class="text-stone-600">Definición y ejecución de casos de prueba con usuarios clave para validar nuevos módulos de software.</p>
+                <strong class="text-stone-900 block mb-1" data-i18n="exp.eci.c3t">✅ Pruebas de Aceptación (UAT)</strong>
+                <p class="text-stone-600" data-i18n="exp.eci.c3d">Definición y ejecución de casos de prueba con usuarios clave para validar nuevos módulos de software.</p>
               </div>
               <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
-                <strong class="text-stone-900 block mb-1">📈 Forecasting &amp; Campañas</strong>
-                <p class="text-stone-600">Modelos predictivos de demanda de ventas y evaluación del retorno económico de promociones.</p>
+                <strong class="text-stone-900 block mb-1" data-i18n="exp.eci.c4t">📈 Forecasting &amp; Campañas</strong>
+                <p class="text-stone-600" data-i18n="exp.eci.c4d">Modelos predictivos de demanda de ventas y evaluación del retorno económico de promociones.</p>
               </div>
             </div>
           </div>
@@ -797,40 +864,37 @@
             <div class="rounded-xl overflow-hidden border border-stone-200 bg-white shadow-sm group">
               <img src="images/corteingles.png" alt="El Corte Inglés" data-caption="El Corte Inglés · Análisis de Negocios, UAT y Procesos As-Is / To-Be" class="zoomable-photo w-full h-64 object-cover">
               <div class="p-3 text-center border-t border-stone-100 text-xs font-medium text-stone-600 flex items-center justify-center gap-2">
-                <span>Análisis Funcional &amp; UAT</span>
-                <span class="text-amber-700 font-bold">🔍 Ampliar</span>
+                <span data-i18n="exp.eci.photo_sub">Análisis Funcional &amp; UAT</span>
+                <span class="text-amber-700 font-bold" data-i18n="zoom.short">🔍 Ampliar</span>
               </div>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- ========================================================================
-         PÁGINA 3: HABILIDADES TÉCNICAS, VÍDEO ANALÍTICO & CERTIFICACIONES
+         PÁGINA 3: HABILIDADES TÉCNICAS & CERTIFICACIONES
          ======================================================================== -->
     <section id="page-habilidades" class="page-view" data-page="habilidades">
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-teal-700">03 · Stack Tecnológico &amp; Certificaciones</span>
-            <h2 class="text-2xl font-extrabold text-stone-900">Habilidades Analíticas &amp; Data Science</h2>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-teal-700" data-i18n="hab.eyebrow">03 · Stack Tecnológico &amp; Certificaciones</span>
+            <h2 class="text-2xl font-extrabold text-stone-900" data-i18n="hab.title">Habilidades Analíticas &amp; Data Science</h2>
           </div>
-          <button type="button" data-evidence="certifications" class="px-3.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold hover:bg-amber-100 transition-colors cursor-pointer">
+          <button type="button" data-evidence="certifications" class="px-3.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-800 text-xs font-bold hover:bg-amber-100 transition-colors cursor-pointer" data-i18n="hab.certs_btn">
             🏅 Ver 5 Certificaciones Oficiales
           </button>
         </div>
 
         <div class="glass-panel p-6 rounded-2xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          
-          <!-- Vídeo de Habilidades 16:9 (6 cols) -->
           <div class="lg:col-span-6 space-y-3">
             <div class="bg-stone-900 p-3 rounded-2xl border border-stone-800 shadow-lg space-y-2">
               <div class="flex items-center justify-between px-1">
                 <span class="text-[11px] font-mono font-bold text-teal-400 uppercase flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                  Demostración Analítica &amp; IA (16:9)
+                  <span data-i18n="hab.video.label">Demostración Analítica &amp; IA (16:9)</span>
                 </span>
                 <span class="text-[10px] font-mono text-stone-400">Tech &amp; Analytics</span>
               </div>
@@ -844,7 +908,6 @@
               </div>
             </div>
 
-            <!-- Barra resumen de certificaciones -->
             <div class="grid grid-cols-5 gap-1.5 text-center text-[10px] font-semibold">
               <div class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">Azure AZ-900</div>
               <div class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">Azure AI-900</div>
@@ -854,14 +917,13 @@
             </div>
           </div>
 
-          <!-- 4 Bloques de Competencias Técnicas (6 cols) -->
           <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-stone-900">🐍 Programación &amp; Datos</span>
+                <span class="text-xs font-bold text-stone-900" data-i18n="hab.b1t">🐍 Programación &amp; Datos</span>
                 <span class="text-[10px] font-mono text-amber-700 font-bold">ETL &amp; ML</span>
               </div>
-              <p class="text-xs text-stone-600 leading-relaxed">
+              <p class="text-xs text-stone-600 leading-relaxed" data-i18n="hab.b1d">
                 <strong>Python</strong> (Pandas, NumPy, Spyder para automatización de pipelines), <strong>R</strong> (econometría y estadística multivariante) y minería de datos.
               </p>
               <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden"><div class="h-full bg-amber-600 w-[92%]"></div></div>
@@ -869,10 +931,10 @@
 
             <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-stone-900">📊 BI &amp; Analítica Web</span>
+                <span class="text-xs font-bold text-stone-900" data-i18n="hab.b2t">📊 BI &amp; Analítica Web</span>
                 <span class="text-[10px] font-mono text-teal-700 font-bold">DAX · GA4</span>
               </div>
-              <p class="text-xs text-stone-600 leading-relaxed">
+              <p class="text-xs text-stone-600 leading-relaxed" data-i18n="hab.b2d">
                 <strong>Microsoft Power BI</strong> (modelado relacional DAX, Power Query, cuadros de mando ejecutivos) y <strong>Google Analytics 4</strong>.
               </p>
               <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden"><div class="h-full bg-teal-600 w-[90%]"></div></div>
@@ -880,10 +942,10 @@
 
             <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-stone-900">🏢 ERP &amp; Finanzas</span>
+                <span class="text-xs font-bold text-stone-900" data-i18n="hab.b3t">🏢 ERP &amp; Finanzas</span>
                 <span class="text-[10px] font-mono text-amber-700 font-bold">Controlling</span>
               </div>
-              <p class="text-xs text-stone-600 leading-relaxed">
+              <p class="text-xs text-stone-600 leading-relaxed" data-i18n="hab.b3d">
                 <strong>SAP ERP</strong> (módulos comercial y facturación), <strong>IBIS Sales Intelligence</strong> y <strong>Excel Avanzado</strong> (modelos de márgenes y rappels).
               </p>
               <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden"><div class="h-full bg-amber-600 w-[95%]"></div></div>
@@ -891,16 +953,15 @@
 
             <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-stone-900">☁️ Cloud, IA &amp; Procesos</span>
+                <span class="text-xs font-bold text-stone-900" data-i18n="hab.b4t">☁️ Cloud, IA &amp; Procesos</span>
                 <span class="text-[10px] font-mono text-teal-700 font-bold">Azure · UAT</span>
               </div>
-              <p class="text-xs text-stone-600 leading-relaxed">
+              <p class="text-xs text-stone-600 leading-relaxed" data-i18n="hab.b4d">
                 <strong>Microsoft Azure (AZ-900 &amp; AI-900)</strong>, diagramación funcional <strong>As-Is / To-Be</strong> y diseño de planes de prueba <strong>UAT</strong>.
               </p>
               <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden"><div class="h-full bg-teal-600 w-[88%]"></div></div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
@@ -912,61 +973,48 @@
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
-            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-700">04 · Proyección Global &amp; Idiomas</span>
-            <h2 class="text-2xl font-extrabold text-stone-900">Mapa de Experiencia Internacional</h2>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-700" data-i18n="intl.eyebrow">04 · Proyección Global &amp; Idiomas</span>
+            <h2 class="text-2xl font-extrabold text-stone-900" data-i18n="intl.title">Mapa de Experiencia Internacional</h2>
           </div>
-          <div class="flex items-center gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-full bg-white border border-stone-200 font-semibold text-stone-700">🇪🇸 Castellano (Nativo)</span>
-            <span class="px-2.5 py-1 rounded-full bg-white border border-stone-200 font-semibold text-stone-700">🇷🇴 Rumano (Nativo)</span>
-            <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 font-semibold text-amber-800">🇬🇧 Inglés (C1 Profesional)</span>
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-white border border-stone-200 font-semibold text-stone-700" data-i18n="lang.es">🇪🇸 Castellano (Nativo)</span>
+            <span class="px-2.5 py-1 rounded-full bg-white border border-stone-200 font-semibold text-stone-700" data-i18n="lang.ro">🇷🇴 Rumano (Nativo)</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 font-semibold text-amber-800" data-i18n="lang.en">🇬🇧 Inglés (C1 Profesional)</span>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          
-          <!-- Columna Izquierda: Mapa Interactivo SVG de Europa Occidental (5 cols) -->
           <div class="lg:col-span-5 glass-panel p-5 rounded-2xl flex flex-col justify-between">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-stone-900">📍 Haz clic en un destino del mapa</span>
-              <span class="text-[10px] font-mono text-stone-500">Europa Occidental</span>
+              <span class="text-xs font-bold text-stone-900" data-i18n="intl.map.hint">📍 Haz clic en un destino del mapa</span>
+              <span class="text-[10px] font-mono text-stone-500" data-i18n="intl.map.region">Europa Occidental</span>
             </div>
 
-            <!-- Mapa SVG Interactivo Estilizado -->
             <div class="relative rounded-xl bg-gradient-to-br from-sky-50 via-stone-50 to-amber-50/60 border border-stone-200 overflow-hidden p-2">
-              <svg viewBox="0 0 400 360" class="w-full h-auto max-h-[300px]" aria-label="Mapa de experiencia internacional">
-                <!-- Fondo mar sutil -->
+              <svg viewBox="0 0 400 360" class="w-full h-auto max-h-[295px]" aria-label="Mapa de experiencia internacional">
                 <rect width="400" height="360" fill="transparent"/>
-                
-                <!-- Silueta estilizada de Irlanda -->
                 <path d="M 85 55 C 102 48, 122 58, 118 82 C 115 102, 95 112, 82 104 C 72 95, 74 68, 85 55 Z" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.5"/>
-                <!-- Silueta estilizada de Gran Bretaña -->
                 <path d="M 140 35 C 165 30, 178 60, 185 95 C 190 120, 175 135, 145 132 C 132 125, 130 95, 136 65 Z" fill="#f5f5f4" stroke="#d6d3d1" stroke-width="1"/>
-                <!-- Silueta estilizada de Francia -->
                 <path d="M 175 160 C 215 148, 265 155, 290 185 C 300 215, 285 248, 250 255 C 215 262, 185 250, 172 222 C 162 200, 165 175, 175 160 Z" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.5"/>
-                <!-- Silueta estilizada de España / Península Ibérica -->
                 <path d="M 95 260 C 135 248, 200 252, 232 268 C 245 288, 228 332, 182 342 C 135 348, 95 335, 86 302 C 80 282, 85 268, 95 260 Z" fill="#e7e5e4" stroke="#a8a29e" stroke-width="1.5"/>
 
-                <!-- Rutas Aéreas Animadas -->
                 <path d="M 158 295 Q 160 250 186 226" fill="none" stroke="#b45309" stroke-width="2.5" class="map-route-dash"/>
                 <path d="M 158 295 Q 112 195 110 88" fill="none" stroke="#0f766e" stroke-width="2.5" class="map-route-dash"/>
 
-                <!-- Pin: Madrid (Base ESIC) -->
                 <g class="map-pin" data-intl-target="kedge">
                   <circle cx="158" cy="295" r="7" fill="#1c1917" stroke="#ffffff" stroke-width="2"/>
                   <rect x="168" y="284" width="112" height="22" rx="6" fill="#ffffff" stroke="#d6d3d1"/>
                   <text x="176" y="299" font-size="10" font-weight="700" fill="#1c1917">Madrid · ESIC (Base)</text>
                 </g>
 
-                <!-- Pin: Bordeaux (KEDGE) -->
-                <g class="map-pin" data-intl-target="kedge" id="map-pin-kedge">
+                <g class="map-pin" data-intl-target="kedge">
                   <circle cx="186" cy="226" r="14" fill="rgba(180, 83, 9, 0.2)" class="animate-pulse"/>
                   <circle cx="186" cy="226" r="8" fill="#b45309" stroke="#ffffff" stroke-width="2.5"/>
                   <rect x="200" y="212" width="154" height="28" rx="7" fill="#b45309"/>
                   <text x="208" y="229" font-size="10.5" font-weight="700" fill="#ffffff">🇫🇷 Bordeaux · KEDGE (8,63)</text>
                 </g>
 
-                <!-- Pin: Bray & Dublín (Irlanda) -->
-                <g class="map-pin" data-intl-target="irlanda" id="map-pin-irlanda">
+                <g class="map-pin" data-intl-target="irlanda">
                   <circle cx="110" cy="88" r="14" fill="rgba(15, 118, 110, 0.2)" class="animate-pulse"/>
                   <circle cx="110" cy="88" r="8" fill="#0f766e" stroke="#ffffff" stroke-width="2.5"/>
                   <rect x="124" y="74" width="162" height="28" rx="7" fill="#0f766e"/>
@@ -975,33 +1023,29 @@
               </svg>
             </div>
 
-            <!-- Botones de Selector Rápido -->
             <div class="grid grid-cols-2 gap-2.5 mt-3">
               <button type="button" data-intl-target="kedge" class="intl-switch-btn active p-2.5 rounded-xl border-2 border-amber-700 bg-amber-50 text-left cursor-pointer transition-all">
                 <span class="text-[10px] font-mono font-bold text-amber-800 block">FRANCIA · ERASMUS</span>
                 <span class="text-xs font-extrabold text-stone-900">KEDGE Business School</span>
               </button>
               <button type="button" data-intl-target="irlanda" class="intl-switch-btn p-2.5 rounded-xl border border-stone-200 bg-white text-left cursor-pointer transition-all hover:border-teal-600">
-                <span class="text-[10px] font-mono font-bold text-teal-700 block">IRLANDA · INMERSIÓN</span>
+                <span class="text-[10px] font-mono font-bold text-teal-700 block" data-i18n="intl.btn.irlanda">IRLANDA · INMERSIÓN</span>
                 <span class="text-xs font-extrabold text-stone-900">Bray &amp; Dublín (Interway)</span>
               </button>
             </div>
           </div>
 
-          <!-- Columna Derecha: Detalle + Logos + Carrusel de Fotos Ampliables (7 cols) -->
           <div class="lg:col-span-7 glass-panel p-5 rounded-2xl">
-            
-            <!-- DESTINO 1: KEDGE BORDEAUX -->
             <div id="intl-kedge" class="intl-panel active space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                   <div class="brand-logo-box"><img src="images/logo_kedge.png" alt="Logo KEDGE Business School"></div>
                   <div>
                     <span class="text-[11px] font-mono font-bold text-amber-700 uppercase">Bordeaux, Francia · Feb - May 2025</span>
-                    <h3 class="text-lg sm:text-xl font-bold text-stone-900">KEDGE Business School (Triple Corona)</h3>
+                    <h3 class="text-lg sm:text-xl font-bold text-stone-900" data-i18n="intl.kedge.title">KEDGE Business School (Triple Corona)</h3>
                   </div>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">Nota Media: 8,63 / 10</span>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold" data-i18n="intl.kedge.gpa">Nota Media: 8,63 / 10</span>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
@@ -1025,16 +1069,16 @@
                     </button>
                     <div id="kedge-counter" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/65 text-white text-[11px] font-mono">1 / 3</div>
                   </div>
-                  <p class="text-[11px] text-stone-500 mt-1.5 text-center">Usa las flechas para cambiar de foto o pulsa en la imagen para ampliar.</p>
+                  <p class="text-[11px] text-stone-500 mt-1.5 text-center" data-i18n="intl.carousel.hint">Usa las flechas para cambiar de foto o pulsa en la imagen para ampliar.</p>
                 </div>
 
                 <div class="md:col-span-5 space-y-2.5 text-xs">
                   <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                    <strong class="text-stone-900 block mb-1">Acreditación Triple Corona</strong>
-                    <p class="text-stone-600">EQUIS, AMBA y AACSB (top 1% mundial de escuelas de negocios).</p>
+                    <strong class="text-stone-900 block mb-1" data-i18n="intl.kedge.c1t">Acreditación Triple Corona</strong>
+                    <p class="text-stone-600" data-i18n="intl.kedge.c1d">EQUIS, AMBA y AACSB (top 1% mundial de escuelas de negocios).</p>
                   </div>
                   <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-1">
-                    <strong class="text-stone-900 block">Asignaturas en Inglés:</strong>
+                    <strong class="text-stone-900 block" data-i18n="intl.kedge.c2t">Asignaturas en Inglés:</strong>
                     <ul class="text-stone-600 space-y-0.5 list-disc list-inside">
                       <li>Responsible Management &amp; CSR</li>
                       <li>Luxury Marketing</li>
@@ -1046,17 +1090,16 @@
               </div>
             </div>
 
-            <!-- DESTINO 2: IRLANDA -->
             <div id="intl-irlanda" class="intl-panel space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                   <div class="brand-logo-box"><img src="images/logo_interway.png" alt="Logo Interway"></div>
                   <div>
-                    <span class="text-[11px] font-mono font-bold text-teal-700 uppercase">Bray &amp; Dublín, Irlanda · 1 Mes Intensivo</span>
-                    <h3 class="text-lg sm:text-xl font-bold text-stone-900">Inmersión Lingüística Interway</h3>
+                    <span class="text-[11px] font-mono font-bold text-teal-700 uppercase" data-i18n="intl.irlanda.sub">Bray &amp; Dublín, Irlanda · 1 Mes Intensivo</span>
+                    <h3 class="text-lg sm:text-xl font-bold text-stone-900" data-i18n="intl.irlanda.title">Inmersión Lingüística Interway</h3>
                   </div>
                 </div>
-                <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-extrabold">Entorno 100% Nativo</span>
+                <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-extrabold" data-i18n="intl.irlanda.badge">Entorno 100% Nativo</span>
               </div>
 
               <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
@@ -1083,114 +1126,109 @@
                     </button>
                     <div id="immersion-counter" class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-black/65 text-white text-[11px] font-mono">1 / 4</div>
                   </div>
-                  <p class="text-[11px] text-stone-500 mt-1.5 text-center">Usa las flechas para recorrer las 4 fotos o pulsa para ampliar.</p>
+                  <p class="text-[11px] text-stone-500 mt-1.5 text-center" data-i18n="intl.carousel.hint">Usa las flechas para recorrer las 4 fotos o pulsa para ampliar.</p>
                 </div>
 
                 <div class="md:col-span-5 space-y-2.5 text-xs">
                   <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                    <strong class="text-stone-900 block mb-1">Inmersión Total Anglófona</strong>
-                    <p class="text-stone-600">Convivencia directa con familia local en Bray y actividades académicas y culturales en Dublín.</p>
+                    <strong class="text-stone-900 block mb-1" data-i18n="intl.irlanda.c1t">Inmersión Total Anglófona</strong>
+                    <p class="text-stone-600" data-i18n="intl.irlanda.c1d">Convivencia directa con familia local en Bray y actividades académicas y culturales en Dublín.</p>
                   </div>
                   <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                    <strong class="text-stone-900 block mb-1">Competencias Adquiridas</strong>
-                    <p class="text-stone-600">Autonomía personal, comunicación fluida en inglés profesional y rápida adaptación intercultural.</p>
+                    <strong class="text-stone-900 block mb-1" data-i18n="intl.irlanda.c2t">Competencias Adquiridas</strong>
+                    <p class="text-stone-600" data-i18n="intl.irlanda.c2d">Autonomía personal, comunicación fluida en inglés profesional y rápida adaptación intercultural.</p>
                   </div>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         PÁGINA 5: EDUCACIÓN SUPERIOR (ESIC) & TRABAJO DE FIN DE GRADO (TFG)
+         PÁGINA 5: EDUCACIÓN SUPERIOR (ESIC) & TFG
          ======================================================================== -->
     <section id="page-educacion" class="page-view" data-page="educacion">
       <div class="space-y-4">
         <div>
-          <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-700">05 · Formación Académica &amp; Investigación</span>
-          <h2 class="text-2xl font-extrabold text-stone-900">ESIC University &amp; Trabajo de Fin de Grado</h2>
+          <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-700" data-i18n="edu.eyebrow">05 · Formación Académica &amp; Investigación</span>
+          <h2 class="text-2xl font-extrabold text-stone-900" data-i18n="edu.title">ESIC University &amp; Trabajo de Fin de Grado</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          
-          <!-- ESIC University (6 cols) -->
           <div class="lg:col-span-6 glass-panel p-5 rounded-2xl flex flex-col justify-between space-y-4">
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <div class="brand-logo-box"><img src="images/logo_esic.png" alt="Logo ESIC University"></div>
                 <div>
-                  <span class="text-[11px] font-mono font-bold text-amber-700 uppercase">ESIC University · 2022 - Actualidad</span>
-                  <h3 class="text-lg font-bold text-stone-900">Doble Grado ADE + Data Science</h3>
+                  <span class="text-[11px] font-mono font-bold text-amber-700 uppercase" data-i18n="edu.esic.dates">ESIC University · 2022 - Actualidad</span>
+                  <h3 class="text-lg font-bold text-stone-900" data-i18n="edu.esic.degree">Doble Grado ADE + Data Science</h3>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-stone-100 border border-stone-200 text-xs font-bold text-stone-800">Nota: 7,1 / 10</span>
+              <span class="px-2.5 py-1 rounded-full bg-stone-100 border border-stone-200 text-xs font-bold text-stone-800" data-i18n="edu.esic.gpa">Nota: 7,1 / 10</span>
             </div>
 
-            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+            <p class="text-xs sm:text-sm text-stone-700 leading-relaxed" data-i18n="edu.esic.desc">
               Formación multidisciplinar que combina Dirección de Empresas y Finanzas con un Título Superior en Data Science: <em>Sistemas de Información, Modelación Estadística con R, Visualización de Datos, Patrones de Consumo y Minería de Datos</em>.
             </p>
 
             <div class="grid grid-cols-2 gap-3">
               <div class="rounded-xl overflow-hidden border border-stone-200 bg-white group">
                 <img src="images/esic.png" alt="ESIC University" data-caption="ESIC University · Grado en ADE y Título Superior en Data Science" class="zoomable-photo w-full h-36 object-cover">
-                <div class="p-2 text-center text-[11px] font-semibold text-stone-600">Campus ESIC · <span class="text-amber-700">🔍 Ampliar</span></div>
+                <div class="p-2 text-center text-[11px] font-semibold text-stone-600">Campus ESIC · <span class="text-amber-700" data-i18n="zoom.short">🔍 Ampliar</span></div>
               </div>
               <div class="rounded-xl overflow-hidden border border-stone-200 bg-white group">
                 <img src="images/esic1.jpg" alt="ESIC Proyectos" data-caption="ESIC University · Proyectos analíticos y vida académica" class="zoomable-photo w-full h-36 object-cover">
-                <div class="p-2 text-center text-[11px] font-semibold text-stone-600">Proyectos · <span class="text-amber-700">🔍 Ampliar</span></div>
+                <div class="p-2 text-center text-[11px] font-semibold text-stone-600"><span data-i18n="edu.esic.proj">Proyectos</span> · <span class="text-amber-700" data-i18n="zoom.short">🔍 Ampliar</span></div>
               </div>
             </div>
           </div>
 
-          <!-- TFG Amazon (6 cols) -->
           <div class="lg:col-span-6 glass-panel p-5 rounded-2xl flex flex-col justify-between space-y-4 border-amber-200/80 bg-gradient-to-br from-white to-amber-50/40">
             <div class="space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">TFG Oficial · Curso 2025/2026</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold" data-i18n="edu.tfg.badge">TFG Oficial · Curso 2025/2026</span>
                 <span class="text-[11px] font-mono text-stone-500">Biblioteca ESIC</span>
               </div>
 
-              <h3 class="text-xl font-extrabold text-stone-900 leading-snug">
+              <h3 class="text-xl font-extrabold text-stone-900 leading-snug" data-i18n="edu.tfg.title">
                 “Impacto del Liderazgo en Amazon: Cultura, Innovación y Gestión del Talento”
               </h3>
 
-              <p class="text-xs text-stone-600">
+              <p class="text-xs text-stone-600" data-i18n="edu.tfg.authors">
                 <strong>Autoras:</strong> Diana Elena Draguna &amp; María José Gutiérrez · <strong>Tutor:</strong> Luciano López Gómez
               </p>
 
-              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed" data-i18n="edu.tfg.desc">
                 Investigación empírica de 37 páginas sobre la filosofía transformacional de Jeff Bezos y la cultura <em>“Day 1”</em> como motores de ventaja competitiva global y bienestar del talento.
               </p>
 
               <div class="grid grid-cols-3 gap-2.5 text-center">
                 <div class="p-2.5 rounded-xl bg-white border border-stone-200">
                   <span class="text-lg font-extrabold text-amber-700 block">170</span>
-                  <span class="text-[10px] font-semibold text-stone-600">Encuestas Likert</span>
+                  <span class="text-[10px] font-semibold text-stone-600" data-i18n="edu.tfg.s1">Encuestas Likert</span>
                 </div>
                 <div class="p-2.5 rounded-xl bg-white border border-stone-200">
-                  <span class="text-lg font-extrabold text-teal-700 block">Mixta</span>
-                  <span class="text-[10px] font-semibold text-stone-600">Cuanti + Entrevistas</span>
+                  <span class="text-lg font-extrabold text-teal-700 block" data-i18n="edu.tfg.s2v">Mixta</span>
+                  <span class="text-[10px] font-semibold text-stone-600" data-i18n="edu.tfg.s2">Cuanti + Entrevistas</span>
                 </div>
                 <div class="p-2.5 rounded-xl bg-white border border-stone-200">
                   <span class="text-lg font-extrabold text-stone-900 block">37</span>
-                  <span class="text-[10px] font-semibold text-stone-600">Páginas PDF</span>
+                  <span class="text-[10px] font-semibold text-stone-600" data-i18n="edu.tfg.s3">Páginas PDF</span>
                 </div>
               </div>
             </div>
 
             <div class="flex flex-wrap gap-2.5 pt-1">
-              <button type="button" data-evidence="tfg" class="flex-1 py-2.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition-colors cursor-pointer">
+              <button type="button" data-evidence="tfg" class="flex-1 py-2.5 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition-colors cursor-pointer" data-i18n="edu.tfg.preview">
                 👁️ Vista Previa del TFG
               </button>
-              <a href="tfg%20DEFINNITIVO%20.pdf" download="TFG_Diana_Elena_Draguna_Liderazgo_Amazon.pdf" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold text-center transition-colors">
+              <a href="tfg%20DEFINNITIVO%20.pdf" download="TFG_Diana_Elena_Draguna_Liderazgo_Amazon.pdf" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-700 hover:bg-amber-600 text-white text-xs font-bold text-center transition-colors" data-i18n="edu.tfg.download">
                 ⬇️ Descargar PDF (1.0 MB)
               </a>
             </div>
           </div>
-
         </div>
       </div>
     </section>
@@ -1201,50 +1239,47 @@
     <section id="page-liderazgo" class="page-view" data-page="liderazgo">
       <div class="space-y-4">
         <div>
-          <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-teal-700">06 · Valores, Disciplina &amp; Acción Social</span>
-          <h2 class="text-2xl font-extrabold text-stone-900">Liderazgo Deportivo &amp; Voluntariado</h2>
+          <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-teal-700" data-i18n="lid.eyebrow">06 · Valores, Disciplina &amp; Acción Social</span>
+          <h2 class="text-2xl font-extrabold text-stone-900" data-i18n="lid.title">Liderazgo Deportivo &amp; Voluntariado</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          
-          <!-- Deportes (6 cols) -->
           <div class="lg:col-span-6 glass-panel p-5 rounded-2xl space-y-4">
             <div class="flex items-center justify-between">
-              <h3 class="text-lg font-bold text-stone-900">🏀 Deporte de Competición &amp; Capitanía</h3>
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Liderazgo</span>
+              <h3 class="text-lg font-bold text-stone-900" data-i18n="lid.sports.title">🏀 Deporte de Competición &amp; Capitanía</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold" data-i18n="lid.sports.badge">Liderazgo</span>
             </div>
 
             <div class="rounded-xl overflow-hidden border border-stone-200 bg-white group">
               <img src="images/deportes.jpg" alt="Deportes Diana Baloncesto y Competición" data-caption="Deportes & Liderazgo · Capitana de Baloncesto (La Salle) y Competición en Natación y Tenis" class="zoomable-photo w-full h-48 object-cover object-top">
-              <div class="p-2 text-center text-[11px] font-semibold text-stone-600">La Salle &amp; Ciudad de la Raqueta · <span class="text-amber-700">🔍 Ampliar</span></div>
+              <div class="p-2 text-center text-[11px] font-semibold text-stone-600">La Salle &amp; Ciudad de la Raqueta · <span class="text-amber-700" data-i18n="zoom.short">🔍 Ampliar</span></div>
             </div>
 
             <div class="space-y-2.5 text-xs sm:text-sm text-stone-700">
               <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <strong class="text-stone-900 block">Capitana de Baloncesto · La Salle Sagrado Corazón</strong>
-                <span class="text-xs text-stone-600">Liderazgo motivacional, cohesión grupal y toma de decisiones rápidas bajo presión de marcador.</span>
+                <strong class="text-stone-900 block" data-i18n="lid.sports.b1t">Capitana de Baloncesto · La Salle Sagrado Corazón</strong>
+                <span class="text-xs text-stone-600" data-i18n="lid.sports.b1d">Liderazgo motivacional, cohesión grupal y toma de decisiones rápidas bajo presión de marcador.</span>
               </div>
               <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <strong class="text-stone-900 block">Natación &amp; Tenis · Ciudad de la Raqueta</strong>
-                <span class="text-xs text-stone-600">Disciplina constante, resistencia mental y superación individual en competición.</span>
+                <strong class="text-stone-900 block" data-i18n="lid.sports.b2t">Natación &amp; Tenis · Ciudad de la Raqueta</strong>
+                <span class="text-xs text-stone-600" data-i18n="lid.sports.b2d">Disciplina constante, resistencia mental y superación individual en competición.</span>
               </div>
             </div>
           </div>
 
-          <!-- Voluntariado & Soft Skills (6 cols) -->
           <div class="lg:col-span-6 glass-panel p-5 rounded-2xl flex flex-col justify-between space-y-4">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold text-stone-900">🤝 Compromiso Social &amp; Voluntariado</h3>
-                <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold">Impacto Social</span>
+                <h3 class="text-lg font-bold text-stone-900" data-i18n="lid.vol.title">🤝 Compromiso Social &amp; Voluntariado</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-bold" data-i18n="lid.vol.badge">Impacto Social</span>
               </div>
 
               <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
                 <div class="flex items-center justify-between">
                   <strong class="text-sm text-stone-900">Comunidad de Sant'Egidio (Madrid)</strong>
-                  <span class="text-[11px] font-mono text-amber-700 font-semibold">Acción Directa</span>
+                  <span class="text-[11px] font-mono text-amber-700 font-semibold" data-i18n="lid.vol.v1tag">Acción Directa</span>
                 </div>
-                <p class="text-xs text-stone-600 leading-relaxed">
+                <p class="text-xs text-stone-600 leading-relaxed" data-i18n="lid.vol.v1d">
                   Preparación y reparto de alimentos para personas en situación de calle y apoyo organizativo en comedores navideños.
                 </p>
               </div>
@@ -1252,26 +1287,24 @@
               <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-1.5">
                 <div class="flex items-center justify-between">
                   <strong class="text-sm text-stone-900">Residencia Amavir Pozuelo (MásESIC)</strong>
-                  <span class="text-[11px] font-mono text-teal-700 font-semibold">Intergeneracional</span>
+                  <span class="text-[11px] font-mono text-teal-700 font-semibold" data-i18n="lid.vol.v2tag">Intergeneracional</span>
                 </div>
-                <p class="text-xs text-stone-600 leading-relaxed">
+                <p class="text-xs text-stone-600 leading-relaxed" data-i18n="lid.vol.v2d">
                   Acompañamiento afectivo y dinamización de talleres para personas mayores, fortaleciendo la empatía y la escucha activa.
                 </p>
               </div>
             </div>
 
-            <!-- Soft Skills -->
             <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
-              <span class="text-xs font-bold text-amber-900 uppercase tracking-wider block">Competencias Personales Clave</span>
+              <span class="text-xs font-bold text-amber-900 uppercase tracking-wider block" data-i18n="lid.soft.title">Competencias Personales Clave</span>
               <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
-                <span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-stone-800">Orden y Rigor</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-stone-800">Iniciativa Propia</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-stone-800">Comunicación Ejecutiva</span>
-                <span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-stone-800">Tolerancia a la Presión</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-stone-800" data-i18n="lid.soft.1">Orden y Rigor</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-stone-800" data-i18n="lid.soft.2">Iniciativa Propia</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-stone-800" data-i18n="lid.soft.3">Comunicación Ejecutiva</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white border border-amber-200 text-stone-800" data-i18n="lid.soft.4">Tolerancia a la Presión</span>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
@@ -1281,68 +1314,65 @@
          ======================================================================== -->
     <section id="page-contacto" class="page-view" data-page="contacto">
       <div class="glass-panel rounded-2xl p-6 sm:p-8 bg-stone-900 text-white border-stone-800 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
         <div class="lg:col-span-7 space-y-5">
           <div>
-            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-400">07 · Contacto Directo</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">¿Hablamos sobre cómo aportar valor a tu equipo?</h2>
-            <p class="text-sm text-stone-300 mt-2 leading-relaxed">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-400" data-i18n="con.eyebrow">07 · Contacto Directo</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" data-i18n="con.title">¿Hablamos sobre cómo aportar valor a tu equipo?</h2>
+            <p class="text-sm text-stone-300 mt-2 leading-relaxed" data-i18n="con.sub">
               Disponible para posiciones en Controlling Financiero, Business Intelligence, Data Analytics o Análisis Funcional Negocio-TI.
             </p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
             <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-stone-800/80 border border-stone-700 hover:border-amber-500 transition-colors block">
-              <span class="text-amber-400 font-bold block mb-1">✉️ Escribir por Gmail</span>
+              <span class="text-amber-400 font-bold block mb-1" data-i18n="con.gmail">✉️ Escribir por Gmail</span>
               <span class="text-white font-semibold underline">dragunadianaelena@gmail.com</span>
             </a>
 
             <a href="https://www.linkedin.com/in/dianaelenadraguna" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-stone-800/80 border border-stone-700 hover:border-amber-500 transition-colors block">
-              <span class="text-amber-400 font-bold block mb-1">💼 Perfil de LinkedIn</span>
+              <span class="text-amber-400 font-bold block mb-1" data-i18n="con.linkedin">💼 Perfil de LinkedIn</span>
               <span class="text-white font-semibold underline">/in/dianaelenadraguna</span>
             </a>
 
             <button type="button" class="copy-phone-btn p-4 rounded-xl bg-stone-800/80 border border-stone-700 hover:border-amber-500 transition-colors text-left cursor-pointer">
-              <span class="text-amber-400 font-bold block mb-1">📞 Teléfono / Copiar</span>
+              <span class="text-amber-400 font-bold block mb-1" data-i18n="con.phone">📞 Teléfono / Copiar</span>
               <span class="text-white font-semibold">+34 680 19 84 67</span>
             </button>
 
             <a href="cv%20antigravity%20.pdf" download="CV_Diana_Elena_Draguna.pdf" class="p-4 rounded-xl bg-amber-700 hover:bg-amber-600 border border-amber-600 transition-colors block">
-              <span class="text-amber-100 font-bold block mb-1">📄 Currículum Oficial</span>
-              <span class="text-white font-bold">Descargar CV en PDF ↓</span>
+              <span class="text-amber-100 font-bold block mb-1" data-i18n="con.cv_label">📄 Currículum Oficial</span>
+              <span class="text-white font-bold" data-i18n="con.cv_btn">Descargar CV en PDF ↓</span>
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-5 flex flex-col items-center">
           <div class="bg-white text-stone-900 rounded-2xl p-5 shadow-2xl max-w-[270px] w-full text-center space-y-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-stone-500 block">WhatsApp Directo</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-500 block" data-i18n="con.qr_title">WhatsApp Directo</span>
             <div class="w-40 h-40 mx-auto bg-white p-1.5 rounded-xl border border-stone-200">
               <img src="images/whatsapp_qr.svg" alt="QR WhatsApp Diana" class="w-full h-full object-contain">
             </div>
-            <p class="text-[11px] text-stone-600">Escanea el código QR con tu móvil o pulsa el botón inferior:</p>
-            <a href="https://wa.me/34680198467?text=Hola%20Diana,%20he%20visto%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors">
-              <span>💬 Abrir Chat de WhatsApp</span>
+            <p class="text-[11px] text-stone-600" data-i18n="con.qr_sub">Escanea el código QR con tu móvil o pulsa el botón inferior:</p>
+            <a href="https://wa.me/34680198467?text=Hola%20Diana,%20he%20visto%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20hablar%20contigo." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors" data-i18n="con.wa_btn">
+              💬 Abrir Chat de WhatsApp
             </a>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- Barra de Navegación Inferior entre Páginas (Ideal para Proyector) -->
+    <!-- Barra de Navegación Inferior entre Páginas -->
     <div class="mt-4 flex items-center justify-between text-xs text-stone-600 px-1">
       <button id="prev-page-btn" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-stone-200 hover:border-amber-600 font-semibold text-stone-700 disabled:opacity-40 cursor-pointer transition-all">
-        ← Página Anterior
+        ← Anterior
       </button>
       <div id="page-indicator" class="font-mono text-[11px] font-semibold text-stone-500">
-        Página 1 de 7 · Inicio
+        01 / 07 · Inicio
       </div>
       <button id="next-page-btn" type="button" class="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-amber-700 font-semibold text-white disabled:opacity-40 cursor-pointer transition-all">
-        Siguiente Página →
+        Siguiente →
       </button>
     </div>
-
   </main>
 
   <!-- ==========================================================================
@@ -1352,7 +1382,7 @@
     <div class="w-6 h-6 rounded-full overflow-hidden border border-amber-500/50 flex-shrink-0">
       <img src="images/foto_cv.jpg" alt="Avatar Diana" class="w-full h-full object-cover">
     </div>
-    <span class="text-xs font-bold">Habla conmigo (Diana)</span>
+    <span class="text-xs font-bold" data-i18n="chat.toggle">Habla conmigo (Diana)</span>
     <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
   </button>
 
@@ -1365,70 +1395,68 @@
         <div>
           <h4 class="text-xs font-bold leading-tight">Diana Elena Draguna</h4>
           <span class="text-[10px] text-emerald-400 flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Online · Respondo en 1ª persona
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> <span data-i18n="chat.status">Online · Respondo en 1ª persona</span>
           </span>
         </div>
       </div>
       <div class="flex items-center gap-1.5">
-        <button id="chatbot-api-settings-btn" type="button" class="p-1 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-stone-800 transition-colors flex items-center gap-1 text-[11px] cursor-pointer" title="Configurar Gemini API Key">
+        <button id="chatbot-api-settings-btn" type="button" class="p-1 rounded-lg text-stone-300 hover:text-amber-400 hover:bg-stone-800 transition-colors flex items-center gap-1 text-[11px] cursor-pointer" title="Gemini API Key">
           <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span id="gemini-status-pill" class="text-[10px] px-1.5 py-0.5 rounded bg-stone-800 border border-stone-700 text-stone-300">Modo Local</span>
         </button>
-        <button id="chatbot-close-btn" type="button" class="p-1 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer" title="Cerrar chat">
+        <button id="chatbot-close-btn" type="button" class="p-1 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Panel Configuración Gemini API Key -->
+    <!-- Panel Gemini API Key -->
     <div id="gemini-settings-panel" class="hidden border-b border-stone-200 bg-amber-50/95 p-3.5 space-y-2.5 text-xs">
       <div class="flex items-center justify-between">
-        <span class="font-bold text-stone-900">⚡ Configuración Google Gemini API</span>
+        <span class="font-bold text-stone-900">⚡ Google Gemini API</span>
         <button id="close-gemini-settings-btn" type="button" class="text-stone-500 hover:text-stone-800 p-0.5 cursor-pointer">✕</button>
       </div>
-      <p class="text-[11px] text-stone-600 leading-relaxed">
+      <p class="text-[11px] text-stone-600 leading-relaxed" data-i18n="gemini.desc">
         Introduce tu propia <strong>Gemini API Key</strong> para respuestas generativas en tiempo real. Se guarda solo en tu navegador (<code>localStorage</code>).
       </p>
       <div class="relative flex items-center">
-        <input type="password" id="gemini-key-input" placeholder="Pega aquí tu clave: AIzaSy..." class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 pr-8 text-xs font-mono text-stone-900 focus:outline-none focus:border-amber-600">
-        <button type="button" id="toggle-key-visibility-btn" class="absolute right-2 text-stone-400 hover:text-stone-700 cursor-pointer" title="Ver/Ocultar">👁️</button>
+        <input type="password" id="gemini-key-input" placeholder="AIzaSy..." class="w-full bg-white border border-stone-300 rounded-lg px-2.5 py-1.5 pr-8 text-xs font-mono text-stone-900 focus:outline-none focus:border-amber-600">
+        <button type="button" id="toggle-key-visibility-btn" class="absolute right-2 text-stone-400 hover:text-stone-700 cursor-pointer">👁️</button>
       </div>
       <div class="flex items-center gap-2">
-        <label for="gemini-model-select" class="text-[11px] font-semibold text-stone-700">Modelo:</label>
+        <label for="gemini-model-select" class="text-[11px] font-semibold text-stone-700">Model:</label>
         <select id="gemini-model-select" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs text-stone-800">
-          <option value="gemini-1.5-flash">gemini-1.5-flash (Recomendado)</option>
+          <option value="gemini-1.5-flash">gemini-1.5-flash</option>
           <option value="gemini-2.0-flash">gemini-2.0-flash</option>
           <option value="gemini-1.5-pro">gemini-1.5-pro</option>
         </select>
       </div>
       <div id="gemini-key-status" class="text-[11px] text-stone-500 font-mono">⚪ Modo perfil local activo</div>
       <div class="flex items-center gap-2">
-        <button type="button" id="save-gemini-key-btn" class="flex-1 py-1.5 px-3 rounded-lg bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs cursor-pointer">Guardar Clave</button>
-        <button type="button" id="delete-gemini-key-btn" class="py-1.5 px-2.5 rounded-lg bg-stone-200 hover:bg-red-100 hover:text-red-700 text-stone-700 font-semibold text-xs cursor-pointer">Eliminar</button>
+        <button type="button" id="save-gemini-key-btn" class="flex-1 py-1.5 px-3 rounded-lg bg-amber-700 hover:bg-amber-600 text-white font-semibold text-xs cursor-pointer" data-i18n="gemini.save">Guardar Clave</button>
+        <button type="button" id="delete-gemini-key-btn" class="py-1.5 px-2.5 rounded-lg bg-stone-200 hover:bg-red-100 hover:text-red-700 text-stone-700 font-semibold text-xs cursor-pointer" data-i18n="gemini.del">Eliminar</button>
       </div>
       <div class="text-[10px] text-stone-500 flex items-center justify-between pt-1 border-t border-stone-200">
-        <span>🔒 Guardada en localStorage</span>
-        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-medium">Obtener clave gratis ↗</a>
+        <span>🔒 localStorage</span>
+        <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-medium">Google AI Studio ↗</a>
       </div>
     </div>
 
-    <!-- Mensajes -->
     <div id="chat-messages" class="flex-1 p-3.5 overflow-y-auto space-y-3">
-      <div class="chat-bubble chat-bubble-bot animate-fadeIn">
+      <div id="chat-welcome-bubble" class="chat-bubble chat-bubble-bot animate-fadeIn">
         ¡Hola! 👋 Soy <strong>Diana Elena Draguna</strong>.<br><br>
         Te respondo en primera persona con información real sobre mi <strong>Doble Grado en ADE &amp; Data Science</strong>, mi <strong>TFG sobre Amazon</strong>, mi experiencia en <strong>Carrefour, Campofrío y El Corte Inglés</strong> o mi intercambio en <strong>KEDGE Bordeaux</strong>.<br><br>
         <span class="text-[11px] text-stone-500">💡 <em>Puedes usar el modo local o configurar tu Gemini API Key en ⚙️.</em></span>
       </div>
     </div>
 
-    <!-- Chips Rápidos -->
-    <div class="px-3 py-2 bg-stone-50 border-t border-stone-200 flex items-center gap-1.5 overflow-x-auto text-[11px] no-scrollbar">
-      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer">¿Qué has estudiado?</button>
-      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer">¿Cuál es tu experiencia?</button>
-      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer">¿Qué hiciste en Carrefour?</button>
-      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer">¿De qué trata tu TFG?</button>
-      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer">¿Qué herramientas dominas?</button>
-      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer">¿Por qué contratarte?</button>
+    <div id="chat-chips-bar" class="px-3 py-2 bg-stone-50 border-t border-stone-200 flex items-center gap-1.5 overflow-x-auto text-[11px] no-scrollbar">
+      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer" data-i18n="chip.1">¿Qué has estudiado?</button>
+      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer" data-i18n="chip.2">¿Cuál es tu experiencia?</button>
+      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer" data-i18n="chip.3">¿Qué hiciste en Carrefour?</button>
+      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer" data-i18n="chip.4">¿De qué trata tu TFG?</button>
+      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer" data-i18n="chip.5">¿Qué herramientas dominas?</button>
+      <button type="button" class="chat-chip px-2.5 py-1 rounded-full bg-white border border-stone-200 whitespace-nowrap text-stone-700 hover:border-amber-600 cursor-pointer" data-i18n="chip.6">¿Por qué contratarte?</button>
     </div>
 
     <form id="chat-form" class="p-2.5 border-t border-stone-200 bg-white flex items-center gap-2">
@@ -1439,34 +1467,30 @@
     </form>
   </div>
 
-  <!-- ==========================================================================
-       MODAL LIGHTBOX PARA AMPLIAR FOTOS
-       ========================================================================== -->
-  <div id="image-zoom-modal" class="modal-backdrop lightbox-backdrop-target" role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+  <!-- MODAL LIGHTBOX -->
+  <div id="image-zoom-modal" class="modal-backdrop lightbox-backdrop-target" role="dialog" aria-modal="true">
     <div class="relative max-w-4xl max-h-[92vh] p-3 sm:p-5 flex flex-col items-center justify-center">
-      <button id="image-zoom-close-btn" type="button" aria-label="Cerrar imagen ampliada" class="absolute -top-3 -right-3 sm:top-2 sm:right-2 z-30 p-2.5 rounded-full bg-stone-900/90 text-white hover:bg-amber-700 transition-colors shadow-2xl border border-stone-700 cursor-pointer">
+      <button id="image-zoom-close-btn" type="button" aria-label="Close" class="absolute -top-3 -right-3 sm:top-2 sm:right-2 z-30 p-2.5 rounded-full bg-stone-900/90 text-white hover:bg-amber-700 transition-colors shadow-2xl border border-stone-700 cursor-pointer">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
       <div class="rounded-2xl overflow-hidden bg-black/75 shadow-2xl border border-stone-700/80 max-h-[80vh] flex items-center justify-center p-1">
-        <img id="zoomed-image" src="" alt="Fotografía ampliada" class="max-h-[78vh] max-w-[90vw] object-contain rounded-xl">
+        <img id="zoomed-image" src="" alt="Preview" class="max-h-[78vh] max-w-[90vw] object-contain rounded-xl">
       </div>
       <p id="zoomed-image-caption" class="text-center text-xs sm:text-sm text-stone-200 mt-3 font-medium bg-stone-950/85 px-4 py-2 rounded-full border border-stone-800 shadow-lg max-w-lg"></p>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       MODAL DINÁMICO (TFG & CERTIFICACIONES)
-       ========================================================================== -->
-  <div id="evidence-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <!-- MODAL EVIDENCIAS -->
+  <div id="evidence-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-dialog flex flex-col max-h-[90vh]">
       <div class="p-5 border-b border-stone-200 flex items-start justify-between bg-stone-50">
         <div class="space-y-0.5">
           <div class="flex items-center gap-2">
-            <span id="modal-tag" class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-700">DOCUMENTO</span>
-            <span id="modal-badge" class="px-2 py-0.5 rounded-full bg-stone-200 text-[10px] font-semibold text-stone-700">Detalle</span>
+            <span id="modal-tag" class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-700">DOCUMENT</span>
+            <span id="modal-badge" class="px-2 py-0.5 rounded-full bg-stone-200 text-[10px] font-semibold text-stone-700">Detail</span>
           </div>
-          <h3 id="modal-title" class="text-lg font-extrabold text-stone-900">Título</h3>
-          <p id="modal-subtitle" class="text-xs text-stone-600">Subtítulo</p>
+          <h3 id="modal-title" class="text-lg font-extrabold text-stone-900">Title</h3>
+          <p id="modal-subtitle" class="text-xs text-stone-600">Subtitle</p>
         </div>
         <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-stone-500 hover:text-stone-900 hover:bg-stone-200 cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -1477,10 +1501,336 @@
   </div>
 
   <!-- ==========================================================================
-       JAVASCRIPT INTEGRADO (MULTI-PÁGINA, MAPA, VÍDEOS, LIGHTBOX, GEMINI CHAT)
+       JAVASCRIPT INTEGRADO (BILINGÜE ES/EN, MULTI-PÁGINA, MAPA, GEMINI CHAT)
        ========================================================================== -->
   <script>
+    let CURRENT_LANG = 'es';
+
+    const I18N = {
+      es: {
+        'brand.sub': 'ADE & Data Science',
+        'nav.inicio': 'Inicio',
+        'nav.experiencia': 'Experiencia',
+        'nav.habilidades': 'Habilidades',
+        'nav.internacional': 'Internacional',
+        'nav.educacion': 'Educación & TFG',
+        'nav.liderazgo': 'Liderazgo',
+        'nav.contacto': 'Contacto',
+        'btn.cv': 'Descargar CV',
+        'hero.status': 'Disponible · Incorporación Inmediata',
+        'hero.degree': 'Doble Grado en ADE & Data Science · ESIC University',
+        'hero.headline': 'Rigor financiero y visión de negocio, <span class="serif-accent text-amber-700 text-2xl sm:text-3xl">escalados con datos.</span>',
+        'hero.pitch': 'Conecto la estrategia empresarial y el controlling con la automatización en <strong>Python</strong>, el análisis en <strong>SAP &amp; Power BI</strong> y modelos predictivos. Perfil ordenado, resolutivo y con proyección internacional.',
+        'kpi.1.title': 'Tiempo manual',
+        'kpi.1.sub': '6 procesos Python',
+        'kpi.2.title': 'Nota KEDGE',
+        'kpi.2.sub': 'Erasmus Bordeaux',
+        'kpi.3.title': 'Certificaciones',
+        'hero.cta1': 'Explorar Experiencia →',
+        'hero.cta2': '🌍 Mapa Internacional',
+        'hero.cta3': '🎓 TFG Amazon',
+        'hero.video.label': 'Elevator Pitch · Presentación (16:9)',
+        'card.exp.tag': '02 / EMPRESAS',
+        'card.hab.tag': '03 / TECH & IA',
+        'card.con.tag': '07 / DIRECTO',
+        'exp.eyebrow': '02 · Trayectoria Corporativa',
+        'exp.title': 'Experiencia Profesional & Proyectos',
+        'exp.eci.short': 'Analista TI',
+        'exp.carrefour.role': 'Beca Captación Servicios Financieros',
+        'exp.carrefour.impact': '<strong class="text-amber-800">Impacto destacado:</strong> Automaticé por iniciativa propia <strong>6 procesos diarios de reporting comercial</strong> en <strong>Python (Spyder / Pandas)</strong>, reduciendo un <strong>85% el tiempo manual</strong> y eliminando errores de volcado.',
+        'exp.carrefour.b1': '<strong>Reporting Carrefour PASS:</strong> Consolidación de altas de clientes, volumen financiado y seguimiento de campañas comerciales.',
+        'exp.carrefour.b2': '<strong>Análisis de Comportamiento:</strong> Estudio cuantitativo de patrones de consumo para optimizar estrategias de captación.',
+        'exp.carrefour.b3': '<strong>Soporte Operativo a Hipermercados:</strong> Elaboración de guías y materiales formativos ejecutivos para los gestores de tienda.',
+        'exp.carrefour.photo_t': 'Evidencia Carrefour PASS',
+        'zoom.hint': '🔍 Pulsar para ampliar fotografía',
+        'zoom.short': '🔍 Ampliar',
+        'exp.video.label': 'Vídeo Proyecto Destacado (16:9)',
+        'exp.video.sub': 'Reporting & Toma de Decisiones',
+        'exp.video.cap': 'Presentación ejecutiva del cuadro de mando de reporting comercial.',
+        'exp.campofrio.role': 'Beca Controlling Área Comercial',
+        'exp.campofrio.desc': 'Control de gestión financiera y comercial para canales de gran consumo (Retail, Foodservice y Exportación), garantizando la rentabilidad de acuerdos y el rigor en los cierres contables mensuales.',
+        'exp.campofrio.c1t': '📊 Controlling de Rentabilidad',
+        'exp.campofrio.c1d': 'Monitorización diaria de KPIs comerciales, márgenes brutos y netos, y política de descuentos por cliente.',
+        'exp.campofrio.c2t': '⚙️ Cuadros de Mando SAP & IBIS',
+        'exp.campofrio.c2d': 'Integración de datos desde SAP ERP e IBIS Sales Intelligence en modelos avanzados de Excel.',
+        'exp.campofrio.c3t': '📑 Auditoría de Rappels',
+        'exp.campofrio.c3d': 'Revisión de facturación de grandes cuentas y cálculo exacto de liquidaciones contractuales por volumen.',
+        'exp.campofrio.c4t': '🗓️ Cierres Contables Mensuales',
+        'exp.campofrio.c4d': 'Validación de pedidos pendientes, facturas emitidas y periodificaciones para el cuadre contable.',
+        'exp.eci.role': 'Beca Analista de Negocios (Negocio - TI)',
+        'exp.eci.desc': 'Puente funcional entre los objetivos estratégicos del área de negocio y el equipo técnico de desarrollo de software, optimizando procesos internos y analizando la demanda comercial.',
+        'exp.eci.c1t': '🔗 Enlace Funcional Negocio - TI',
+        'exp.eci.c1d': 'Traducción de necesidades comerciales en especificaciones funcionales y técnicas claras para desarrollo.',
+        'exp.eci.c2t': '🗺️ Mapeo As-Is / To-Be',
+        'exp.eci.c2d': 'Diagnóstico de flujos de trabajo actuales, detección de cuellos de botella y diseño de procesos optimizados.',
+        'exp.eci.c3t': '✅ Pruebas de Aceptación (UAT)',
+        'exp.eci.c3d': 'Definición y ejecución de casos de prueba con usuarios clave para validar nuevos módulos de software.',
+        'exp.eci.c4t': '📈 Forecasting & Campañas',
+        'exp.eci.c4d': 'Modelos predictivos de demanda de ventas y evaluación del retorno económico de promociones.',
+        'exp.eci.photo_sub': 'Análisis Funcional & UAT',
+        'hab.eyebrow': '03 · Stack Tecnológico & Certificaciones',
+        'hab.title': 'Habilidades Analíticas & Data Science',
+        'hab.certs_btn': '🏅 Ver 5 Certificaciones Oficiales',
+        'hab.video.label': 'Demostración Analítica & IA (16:9)',
+        'hab.b1t': '🐍 Programación & Datos',
+        'hab.b1d': '<strong>Python</strong> (Pandas, NumPy, Spyder para automatización de pipelines), <strong>R</strong> (econometría y estadística multivariante) y minería de datos.',
+        'hab.b2t': '📊 BI & Analítica Web',
+        'hab.b2d': '<strong>Microsoft Power BI</strong> (modelado relacional DAX, Power Query, cuadros de mando ejecutivos) y <strong>Google Analytics 4</strong>.',
+        'hab.b3t': '🏢 ERP & Finanzas',
+        'hab.b3d': '<strong>SAP ERP</strong> (módulos comercial y facturación), <strong>IBIS Sales Intelligence</strong> y <strong>Excel Avanzado</strong> (modelos de márgenes y rappels).',
+        'hab.b4t': '☁️ Cloud, IA & Procesos',
+        'hab.b4d': '<strong>Microsoft Azure (AZ-900 & AI-900)</strong>, diagramación funcional <strong>As-Is / To-Be</strong> y diseño de planes de prueba <strong>UAT</strong>.',
+        'intl.eyebrow': '04 · Proyección Global & Idiomas',
+        'intl.title': 'Mapa de Experiencia Internacional',
+        'lang.es': '🇪🇸 Castellano (Nativo)',
+        'lang.ro': '🇷🇴 Rumano (Nativo)',
+        'lang.en': '🇬🇧 Inglés (C1 Profesional)',
+        'intl.map.hint': '📍 Haz clic en un destino del mapa',
+        'intl.map.region': 'Europa Occidental',
+        'intl.btn.irlanda': 'IRLANDA · INMERSIÓN',
+        'intl.kedge.title': 'KEDGE Business School (Triple Corona)',
+        'intl.kedge.gpa': 'Nota Media: 8,63 / 10',
+        'intl.carousel.hint': 'Usa las flechas para cambiar de foto o pulsa en la imagen para ampliar.',
+        'intl.kedge.c1t': 'Acreditación Triple Corona',
+        'intl.kedge.c1d': 'EQUIS, AMBA y AACSB (top 1% mundial de escuelas de negocios).',
+        'intl.kedge.c2t': 'Asignaturas en Inglés:',
+        'intl.irlanda.sub': 'Bray & Dublín, Irlanda · 1 Mes Intensivo',
+        'intl.irlanda.title': 'Inmersión Lingüística Interway',
+        'intl.irlanda.badge': 'Entorno 100% Nativo',
+        'intl.irlanda.c1t': 'Inmersión Total Anglófona',
+        'intl.irlanda.c1d': 'Convivencia directa con familia local en Bray y actividades académicas y culturales en Dublín.',
+        'intl.irlanda.c2t': 'Competencias Adquiridas',
+        'intl.irlanda.c2d': 'Autonomía personal, comunicación fluida en inglés profesional y rápida adaptación intercultural.',
+        'edu.eyebrow': '05 · Formación Académica & Investigación',
+        'edu.title': 'ESIC University & Trabajo de Fin de Grado',
+        'edu.esic.dates': 'ESIC University · 2022 - Actualidad',
+        'edu.esic.degree': 'Doble Grado ADE + Data Science',
+        'edu.esic.gpa': 'Nota: 7,1 / 10',
+        'edu.esic.desc': 'Formación multidisciplinar que combina Dirección de Empresas y Finanzas con un Título Superior en Data Science: <em>Sistemas de Información, Modelación Estadística con R, Visualización de Datos, Patrones de Consumo y Minería de Datos</em>.',
+        'edu.esic.proj': 'Proyectos',
+        'edu.tfg.badge': 'TFG Oficial · Curso 2025/2026',
+        'edu.tfg.title': '“Impacto del Liderazgo en Amazon: Cultura, Innovación y Gestión del Talento”',
+        'edu.tfg.authors': '<strong>Autoras:</strong> Diana Elena Draguna &amp; María José Gutiérrez · <strong>Tutor:</strong> Luciano López Gómez',
+        'edu.tfg.desc': 'Investigación empírica de 37 páginas sobre la filosofía transformacional de Jeff Bezos y la cultura <em>“Day 1”</em> como motores de ventaja competitiva global y bienestar del talento.',
+        'edu.tfg.s1': 'Encuestas Likert',
+        'edu.tfg.s2v': 'Mixta',
+        'edu.tfg.s2': 'Cuanti + Entrevistas',
+        'edu.tfg.s3': 'Páginas PDF',
+        'edu.tfg.preview': '👁️ Vista Previa del TFG',
+        'edu.tfg.download': '⬇️ Descargar PDF (1.0 MB)',
+        'lid.eyebrow': '06 · Valores, Disciplina & Acción Social',
+        'lid.title': 'Liderazgo Deportivo & Voluntariado',
+        'lid.sports.title': '🏀 Deporte de Competición & Capitanía',
+        'lid.sports.badge': 'Liderazgo',
+        'lid.sports.b1t': 'Capitana de Baloncesto · La Salle Sagrado Corazón',
+        'lid.sports.b1d': 'Liderazgo motivacional, cohesión grupal y toma de decisiones rápidas bajo presión de marcador.',
+        'lid.sports.b2t': 'Natación & Tenis · Ciudad de la Raqueta',
+        'lid.sports.b2d': 'Disciplina constante, resistencia mental y superación individual en competición.',
+        'lid.vol.title': '🤝 Compromiso Social & Voluntariado',
+        'lid.vol.badge': 'Impacto Social',
+        'lid.vol.v1tag': 'Acción Directa',
+        'lid.vol.v1d': 'Preparación y reparto de alimentos para personas en situación de calle y apoyo organizativo en comedores navideños.',
+        'lid.vol.v2tag': 'Intergeneracional',
+        'lid.vol.v2d': 'Acompañamiento afectivo y dinamización de talleres para personas mayores, fortaleciendo la empatía y la escucha activa.',
+        'lid.soft.title': 'Competencias Personales Clave',
+        'lid.soft.1': 'Orden y Rigor',
+        'lid.soft.2': 'Iniciativa Propia',
+        'lid.soft.3': 'Comunicación Ejecutiva',
+        'lid.soft.4': 'Tolerancia a la Presión',
+        'con.eyebrow': '07 · Contacto Directo',
+        'con.title': '¿Hablamos sobre cómo aportar valor a tu equipo?',
+        'con.sub': 'Disponible para posiciones en Controlling Financiero, Business Intelligence, Data Analytics o Análisis Funcional Negocio-TI.',
+        'con.gmail': '✉️ Escribir por Gmail',
+        'con.linkedin': '💼 Perfil de LinkedIn',
+        'con.phone': '📞 Teléfono / Copiar',
+        'con.cv_label': '📄 Currículum Oficial',
+        'con.cv_btn': 'Descargar CV en PDF ↓',
+        'con.qr_title': 'WhatsApp Directo',
+        'con.qr_sub': 'Escanea el código QR con tu móvil o pulsa el botón inferior:',
+        'con.wa_btn': '💬 Abrir Chat de WhatsApp',
+        'chat.toggle': 'Habla conmigo (Diana)',
+        'chat.status': 'Online · Respondo en 1ª persona',
+        'chat.placeholder': 'Haz una pregunta a Diana...',
+        'gemini.desc': 'Introduce tu propia <strong>Gemini API Key</strong> para respuestas generativas en tiempo real. Se guarda solo en tu navegador (<code>localStorage</code>).',
+        'gemini.save': 'Guardar Clave',
+        'gemini.del': 'Eliminar',
+        'chip.1': '¿Qué has estudiado?',
+        'chip.2': '¿Cuál es tu experiencia?',
+        'chip.3': '¿Qué hiciste en Carrefour?',
+        'chip.4': '¿De qué trata tu TFG?',
+        'chip.5': '¿Qué herramientas dominas?',
+        'chip.6': '¿Por qué contratarte?'
+      },
+      en: {
+        'brand.sub': 'BBA & Data Science',
+        'nav.inicio': 'Home',
+        'nav.experiencia': 'Experience',
+        'nav.habilidades': 'Skills',
+        'nav.internacional': 'International',
+        'nav.educacion': 'Education & Thesis',
+        'nav.liderazgo': 'Leadership',
+        'nav.contacto': 'Contact',
+        'btn.cv': 'Download CV',
+        'hero.status': 'Available · Immediate Start',
+        'hero.degree': 'Dual Degree in Business (BBA) & Data Science · ESIC University',
+        'hero.headline': 'Financial rigor and business vision, <span class="serif-accent text-amber-700 text-2xl sm:text-3xl">scaled with data.</span>',
+        'hero.pitch': 'I bridge corporate strategy and controlling with <strong>Python</strong> automation, <strong>SAP &amp; Power BI</strong> analytics, and predictive modeling. Structured, results-driven, and internationally minded.',
+        'kpi.1.title': 'Manual time',
+        'kpi.1.sub': '6 Python pipelines',
+        'kpi.2.title': 'KEDGE GPA',
+        'kpi.2.sub': 'Bordeaux Exchange',
+        'kpi.3.title': 'Certifications',
+        'hero.cta1': 'Explore Experience →',
+        'hero.cta2': '🌍 International Map',
+        'hero.cta3': '🎓 Amazon Thesis',
+        'hero.video.label': 'Elevator Pitch · Introduction (16:9)',
+        'card.exp.tag': '02 / COMPANIES',
+        'card.hab.tag': '03 / TECH & AI',
+        'card.con.tag': '07 / DIRECT',
+        'exp.eyebrow': '02 · Corporate Track Record',
+        'exp.title': 'Professional Experience & Projects',
+        'exp.eci.short': 'IT Analyst',
+        'exp.carrefour.role': 'Financial Services Acquisition Intern',
+        'exp.carrefour.impact': '<strong class="text-amber-800">Key Impact:</strong> Proactively automated <strong>6 daily commercial reporting processes</strong> in <strong>Python (Spyder / Pandas)</strong>, cutting manual processing time by <strong>85%</strong> and eliminating data-entry errors.',
+        'exp.carrefour.b1': '<strong>Carrefour PASS Reporting:</strong> Consolidated new client sign-ups, financed volume, and commercial campaign tracking.',
+        'exp.carrefour.b2': '<strong>Consumer Behavior Analytics:</strong> Quantitative analysis of purchasing patterns to optimize acquisition strategies.',
+        'exp.carrefour.b3': '<strong>Hypermarket Support:</strong> Designed executive training decks and operational guides for store managers.',
+        'exp.carrefour.photo_t': 'Carrefour PASS Evidence',
+        'zoom.hint': '🔍 Click to enlarge photo',
+        'zoom.short': '🔍 Enlarge',
+        'exp.video.label': 'Featured Project Video (16:9)',
+        'exp.video.sub': 'Reporting & Decision Making',
+        'exp.video.cap': 'Executive presentation of the automated commercial reporting dashboard.',
+        'exp.campofrio.role': 'Commercial Controlling Intern',
+        'exp.campofrio.desc': 'Financial and commercial controlling across FMCG channels (Retail, Foodservice, and Export), ensuring agreement profitability and strict accuracy in monthly accounting closes.',
+        'exp.campofrio.c1t': '📊 Profitability Controlling',
+        'exp.campofrio.c1d': 'Daily monitoring of commercial KPIs, gross/net margins, and client discount policies.',
+        'exp.campofrio.c2t': '⚙️ SAP & IBIS Dashboards',
+        'exp.campofrio.c2d': 'Integrated SAP ERP and IBIS Sales Intelligence data into advanced Excel financial models.',
+        'exp.campofrio.c3t': '📑 Rebate (Rappel) Auditing',
+        'exp.campofrio.c3d': 'Reviewed key-account invoicing and calculated exact volume-based contractual rebates.',
+        'exp.campofrio.c4t': '🗓️ Monthly Accounting Closes',
+        'exp.campofrio.c4d': 'Verified pending orders, issued invoices, and accruals to guarantee balanced closes.',
+        'exp.eci.role': 'Business Analyst Intern (Business - IT)',
+        'exp.eci.desc': 'Functional bridge between commercial business goals and software engineering teams, optimizing workflows and building sales demand forecasts.',
+        'exp.eci.c1t': '🔗 Business - IT Liaison',
+        'exp.eci.c1d': 'Translated commercial objectives into clear functional and technical software specifications.',
+        'exp.eci.c2t': '🗺️ As-Is / To-Be Mapping',
+        'exp.eci.c2d': 'Diagnosed existing workflows, identified bottlenecks, and designed streamlined processes.',
+        'exp.eci.c3t': '✅ User Acceptance Testing (UAT)',
+        'exp.eci.c3d': 'Defined and executed UAT test plans with key users to validate new software releases.',
+        'exp.eci.c4t': '📈 Forecasting & Campaigns',
+        'exp.eci.c4d': 'Built predictive sales demand models and evaluated promotional ROI.',
+        'exp.eci.photo_sub': 'Functional Analysis & UAT',
+        'hab.eyebrow': '03 · Tech Stack & Credentials',
+        'hab.title': 'Analytical Skills & Data Science',
+        'hab.certs_btn': '🏅 View 5 Official Certifications',
+        'hab.video.label': 'Analytics & AI Demo (16:9)',
+        'hab.b1t': '🐍 Programming & Data',
+        'hab.b1d': '<strong>Python</strong> (Pandas, NumPy, Spyder ETL automation), <strong>R</strong> (econometrics & multivariate statistics), and data mining.',
+        'hab.b2t': '📊 BI & Web Analytics',
+        'hab.b2d': '<strong>Microsoft Power BI</strong> (DAX relational modeling, Power Query, executive dashboards) and <strong>Google Analytics 4</strong>.',
+        'hab.b3t': '🏢 ERP & Finance',
+        'hab.b3d': '<strong>SAP ERP</strong> (sales & billing modules), <strong>IBIS Sales Intelligence</strong>, and <strong>Advanced Excel</strong> (margin & rebate models).',
+        'hab.b4t': '☁️ Cloud, AI & Processes',
+        'hab.b4d': '<strong>Microsoft Azure (AZ-900 & AI-900)</strong>, functional <strong>As-Is / To-Be</strong> process mapping, and <strong>UAT</strong> test plans.',
+        'intl.eyebrow': '04 · Global Mindset & Languages',
+        'intl.title': 'Interactive International Map',
+        'lang.es': '🇪🇸 Spanish (Native)',
+        'lang.ro': '🇷🇴 Romanian (Native)',
+        'lang.en': '🇬🇧 English (C1 Professional)',
+        'intl.map.hint': '📍 Click a destination pin on the map',
+        'intl.map.region': 'Western Europe',
+        'intl.btn.irlanda': 'IRELAND · IMMERSION',
+        'intl.kedge.title': 'KEDGE Business School (Triple Crown)',
+        'intl.kedge.gpa': 'GPA: 8.63 / 10',
+        'intl.carousel.hint': 'Use arrows to browse photos or click an image to enlarge.',
+        'intl.kedge.c1t': 'Triple Crown Accreditation',
+        'intl.kedge.c1d': 'EQUIS, AMBA, and AACSB (top 1% of business schools worldwide).',
+        'intl.kedge.c2t': 'Courses Taught in English:',
+        'intl.irlanda.sub': 'Bray & Dublin, Ireland · 1 Intensive Month',
+        'intl.irlanda.title': 'Interway Linguistic Immersion',
+        'intl.irlanda.badge': '100% Native Environment',
+        'intl.irlanda.c1t': 'Full English Immersion',
+        'intl.irlanda.c1d': 'Lived with a local host family in Bray alongside academic and cultural activities in Dublin.',
+        'intl.irlanda.c2t': 'Key Competencies Gained',
+        'intl.irlanda.c2d': 'Personal independence, fluent professional English communication, and cross-cultural agility.',
+        'edu.eyebrow': '05 · Academic Background & Research',
+        'edu.title': 'ESIC University & Bachelor Thesis',
+        'edu.esic.dates': 'ESIC University · 2022 - Present',
+        'edu.esic.degree': 'Dual Degree BBA + Data Science',
+        'edu.esic.gpa': 'GPA: 7.1 / 10',
+        'edu.esic.desc': 'Multidisciplinary degree combining Business Administration and Finance with Data Science: <em>Management Information Systems, Statistical Modeling in R, Data Visualization, Consumer Patterns, and Data Mining</em>.',
+        'edu.esic.proj': 'Projects',
+        'edu.tfg.badge': 'Official Thesis · 2025/2026',
+        'edu.tfg.title': '“Impact of Leadership at Amazon: Culture, Innovation & Talent Management”',
+        'edu.tfg.authors': '<strong>Authors:</strong> Diana Elena Draguna &amp; María José Gutiérrez · <strong>Advisor:</strong> Luciano López Gómez',
+        'edu.tfg.desc': '37-page empirical study examining Jeff Bezos’s transformational leadership and <em>“Day 1”</em> culture as drivers of global competitive advantage and talent retention.',
+        'edu.tfg.s1': 'Likert Surveys',
+        'edu.tfg.s2v': 'Mixed',
+        'edu.tfg.s2': 'Quant + Interviews',
+        'edu.tfg.s3': 'PDF Pages',
+        'edu.tfg.preview': '👁️ Preview Thesis',
+        'edu.tfg.download': '⬇️ Download PDF (1.0 MB)',
+        'lid.eyebrow': '06 · Values, Discipline & Social Impact',
+        'lid.title': 'Sports Leadership & Volunteering',
+        'lid.sports.title': '🏀 Competitive Sports & Captaincy',
+        'lid.sports.badge': 'Leadership',
+        'lid.sports.b1t': 'Basketball Team Captain · La Salle Sagrado Corazón',
+        'lid.sports.b1d': 'Motivational leadership, team cohesion, and rapid decision-making under scoreboard pressure.',
+        'lid.sports.b2t': 'Swimming & Tennis · Ciudad de la Raqueta',
+        'lid.sports.b2d': 'Consistent discipline, mental resilience, and competitive drive.',
+        'lid.vol.title': '🤝 Social Commitment & Volunteering',
+        'lid.vol.badge': 'Social Impact',
+        'lid.vol.v1tag': 'Direct Action',
+        'lid.vol.v1d': 'Meal preparation and distribution for people experiencing homelessness, plus Christmas soup kitchen logistics.',
+        'lid.vol.v2tag': 'Intergenerational',
+        'lid.vol.v2d': 'Companionship and workshop facilitation for senior residents, strengthening empathy and active listening.',
+        'lid.soft.title': 'Core Soft Skills',
+        'lid.soft.1': 'Order & Rigor',
+        'lid.soft.2': 'Proactive Initiative',
+        'lid.soft.3': 'Executive Communication',
+        'lid.soft.4': 'Stress Resilience',
+        'con.eyebrow': '07 · Direct Contact',
+        'con.title': 'Let’s discuss how I can add value to your team',
+        'con.sub': 'Available for roles in Financial Controlling, Business Intelligence, Data Analytics, or Business-IT Analysis.',
+        'con.gmail': '✉️ Write via Gmail',
+        'con.linkedin': '💼 LinkedIn Profile',
+        'con.phone': '📞 Phone / Copy',
+        'con.cv_label': '📄 Official Resume',
+        'con.cv_btn': 'Download CV (PDF) ↓',
+        'con.qr_title': 'Direct WhatsApp',
+        'con.qr_sub': 'Scan the QR code with your phone or click below:',
+        'con.wa_btn': '💬 Open WhatsApp Chat',
+        'chat.toggle': 'Ask me (Diana)',
+        'chat.status': 'Online · 1st-person responses',
+        'chat.placeholder': 'Ask Diana a question...',
+        'gemini.desc': 'Enter your own <strong>Gemini API Key</strong> for live generative answers. Stored strictly in your browser (<code>localStorage</code>).',
+        'gemini.save': 'Save Key',
+        'gemini.del': 'Remove',
+        'chip.1': 'What did you study?',
+        'chip.2': 'What is your experience?',
+        'chip.3': 'What did you do at Carrefour?',
+        'chip.4': 'Tell me about your thesis',
+        'chip.5': 'Which tools do you use?',
+        'chip.6': 'Why hire you?'
+      }
+    };
+
+    const PAGE_ORDER = [
+      { id: 'inicio', es: 'Inicio', en: 'Home' },
+      { id: 'experiencia', es: 'Experiencia', en: 'Experience' },
+      { id: 'habilidades', es: 'Habilidades', en: 'Skills' },
+      { id: 'internacional', es: 'Internacional', en: 'International' },
+      { id: 'educacion', es: 'Educación & TFG', en: 'Education & Thesis' },
+      { id: 'liderazgo', es: 'Liderazgo', en: 'Leadership' },
+      { id: 'contacto', es: 'Contacto', en: 'Contact' }
+    ];
+
+    let currentPageId = 'inicio';
+
     document.addEventListener('DOMContentLoaded', () => {
+      initLanguageSystem();
       initMultiPageRouter();
       initExperienceTabs();
       initInternationalMap();
@@ -1495,56 +1845,109 @@
     });
 
     /* ========================================================================
-       1. NAVEGACIÓN MULTI-PÁGINA (ESCALA PROYECTOR 1280x832)
+       1. SISTEMA BILINGÜE ES / EN
        ======================================================================== */
-    const PAGE_ORDER = [
-      { id: 'inicio', label: 'Inicio' },
-      { id: 'experiencia', label: 'Experiencia' },
-      { id: 'habilidades', label: 'Habilidades' },
-      { id: 'internacional', label: 'Internacional' },
-      { id: 'educacion', label: 'Educación & TFG' },
-      { id: 'liderazgo', label: 'Liderazgo' },
-      { id: 'contacto', label: 'Contacto' }
-    ];
+    function initLanguageSystem() {
+      let saved = 'es';
+      try {
+        const stored = localStorage.getItem('diana_lang_pref');
+        if (stored === 'es' || stored === 'en') saved = stored;
+      } catch (e) {}
 
+      applyLanguage(saved);
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lang = btn.getAttribute('data-lang');
+          if (lang === 'es' || lang === 'en') {
+            try { localStorage.setItem('diana_lang_pref', lang); } catch (e) {}
+            applyLanguage(lang);
+          }
+        });
+      });
+    }
+
+    function applyLanguage(lang) {
+      CURRENT_LANG = lang;
+      document.documentElement.setAttribute('lang', lang);
+
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+
+      const dict = I18N[lang] || I18N.es;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      const chatInput = document.getElementById('chat-input');
+      if (chatInput && dict['chat.placeholder']) {
+        chatInput.placeholder = dict['chat.placeholder'];
+      }
+
+      const welcome = document.getElementById('chat-welcome-bubble');
+      if (welcome) {
+        welcome.innerHTML = lang === 'en'
+          ? `Hi! 👋 I'm <strong>Diana Elena Draguna</strong>.<br><br>I answer in the first person based strictly on my profile: my <strong>Dual Degree in BBA &amp; Data Science</strong>, my <strong>Amazon Thesis</strong>, my experience at <strong>Carrefour, Campofrío, and El Corte Inglés</strong>, and my exchange at <strong>KEDGE Bordeaux</strong>.<br><br><span class="text-[11px] text-stone-500">💡 <em>Use Local Mode or add your Gemini API Key in ⚙️.</em></span>`
+          : `¡Hola! 👋 Soy <strong>Diana Elena Draguna</strong>.<br><br>Te respondo en primera persona con información real sobre mi <strong>Doble Grado en ADE &amp; Data Science</strong>, mi <strong>TFG sobre Amazon</strong>, mi experiencia en <strong>Carrefour, Campofrío y El Corte Inglés</strong> o mi intercambio en <strong>KEDGE Bordeaux</strong>.<br><br><span class="text-[11px] text-stone-500">💡 <em>Puedes usar el modo local o configurar tu Gemini API Key en ⚙️.</em></span>`;
+      }
+
+      updatePagerUI();
+      updateGeminiUIState();
+    }
+
+    function updatePagerUI() {
+      const idx = PAGE_ORDER.findIndex(p => p.id === currentPageId);
+      if (idx === -1) return;
+      const prevBtn = document.getElementById('prev-page-btn');
+      const nextBtn = document.getElementById('next-page-btn');
+      const indicator = document.getElementById('page-indicator');
+      const progress = document.getElementById('top-progress-bar');
+
+      const curLabel = PAGE_ORDER[idx][CURRENT_LANG];
+      if (indicator) {
+        indicator.textContent = `0${idx + 1} / 0${PAGE_ORDER.length} · ${curLabel}`;
+      }
+      if (progress) {
+        progress.style.width = `${((idx + 1) / PAGE_ORDER.length) * 100}%`;
+      }
+      if (prevBtn) {
+        prevBtn.disabled = idx <= 0;
+        prevBtn.textContent = idx > 0 ? `← ${PAGE_ORDER[idx - 1][CURRENT_LANG]}` : (CURRENT_LANG === 'en' ? '← Start' : '← Inicio');
+      }
+      if (nextBtn) {
+        nextBtn.disabled = idx >= PAGE_ORDER.length - 1;
+        nextBtn.textContent = idx < PAGE_ORDER.length - 1 ? `${PAGE_ORDER[idx + 1][CURRENT_LANG]} →` : (CURRENT_LANG === 'en' ? 'End →' : 'Fin →');
+      }
+    }
+
+    /* ========================================================================
+       2. NAVEGACIÓN MULTI-PÁGINA
+       ======================================================================== */
     function initMultiPageRouter() {
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
       const prevBtn = document.getElementById('prev-page-btn');
       const nextBtn = document.getElementById('next-page-btn');
-      const indicator = document.getElementById('page-indicator');
-
-      let currentPageId = 'inicio';
 
       function showPage(pageId, pushHash = true) {
-        const exists = PAGE_ORDER.some(p => p.id === pageId);
-        if (!exists) pageId = 'inicio';
+        if (!PAGE_ORDER.some(p => p.id === pageId)) pageId = 'inicio';
         currentPageId = pageId;
 
-        // Pausar vídeos al cambiar de página
-        document.querySelectorAll('video').forEach(v => {
-          if (!v.paused) v.pause();
-        });
-
-        // Mostrar únicamente la página activa
+        document.querySelectorAll('video').forEach(v => { if (!v.paused) v.pause(); });
         document.querySelectorAll('.page-view').forEach(sec => {
           sec.classList.toggle('active', sec.getAttribute('data-page') === pageId);
         });
-
-        // Actualizar pestañas de navegación
         document.querySelectorAll('[data-page-target]').forEach(btn => {
           if (btn.classList.contains('nav-tab')) {
             btn.classList.toggle('active', btn.getAttribute('data-page-target') === pageId);
           }
         });
 
-        // Actualizar barra inferior
-        const idx = PAGE_ORDER.findIndex(p => p.id === pageId);
-        if (indicator) {
-          indicator.textContent = `Página ${idx + 1} de ${PAGE_ORDER.length} · ${PAGE_ORDER[idx].label}`;
-        }
-        if (prevBtn) prevBtn.disabled = idx <= 0;
-        if (nextBtn) nextBtn.disabled = idx >= PAGE_ORDER.length - 1;
+        updatePagerUI();
 
         if (mobileMenu) mobileMenu.classList.add('hidden');
         if (pushHash && window.location.hash !== `#${pageId}`) {
@@ -1553,46 +1956,29 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      window.navigatePortfolioPage = showPage;
-
       document.querySelectorAll('[data-page-target]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-page-target');
-          showPage(target);
-        });
+        btn.addEventListener('click', () => showPage(btn.getAttribute('data-page-target')));
       });
 
-      if (prevBtn) {
-        prevBtn.addEventListener('click', () => {
-          const idx = PAGE_ORDER.findIndex(p => p.id === currentPageId);
-          if (idx > 0) showPage(PAGE_ORDER[idx - 1].id);
-        });
-      }
-
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          const idx = PAGE_ORDER.findIndex(p => p.id === currentPageId);
-          if (idx < PAGE_ORDER.length - 1) showPage(PAGE_ORDER[idx + 1].id);
-        });
-      }
-
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        const idx = PAGE_ORDER.findIndex(p => p.id === currentPageId);
+        if (idx > 0) showPage(PAGE_ORDER[idx - 1].id);
+      });
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        const idx = PAGE_ORDER.findIndex(p => p.id === currentPageId);
+        if (idx < PAGE_ORDER.length - 1) showPage(PAGE_ORDER[idx + 1].id);
+      });
       if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-          mobileMenu.classList.toggle('hidden');
-        });
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
       }
 
-      // Soporte de flechas de teclado en proyector
       document.addEventListener('keydown', (e) => {
         const tag = (e.target.tagName || '').toLowerCase();
         if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
         if (document.querySelector('.modal-backdrop.active')) return;
         const idx = PAGE_ORDER.findIndex(p => p.id === currentPageId);
-        if (e.key === 'ArrowRight' && idx < PAGE_ORDER.length - 1) {
-          showPage(PAGE_ORDER[idx + 1].id);
-        } else if (e.key === 'ArrowLeft' && idx > 0) {
-          showPage(PAGE_ORDER[idx - 1].id);
-        }
+        if (e.key === 'ArrowRight' && idx < PAGE_ORDER.length - 1) showPage(PAGE_ORDER[idx + 1].id);
+        else if (e.key === 'ArrowLeft' && idx > 0) showPage(PAGE_ORDER[idx - 1].id);
       });
 
       const initialHash = (window.location.hash || '').replace('#', '');
@@ -1600,7 +1986,7 @@
     }
 
     /* ========================================================================
-       2. SELECTOR DE EMPRESAS EN EXPERIENCIA
+       3. SELECTOR DE EMPRESAS
        ======================================================================== */
     function initExperienceTabs() {
       const tabBtns = document.querySelectorAll('.exp-tab-btn');
@@ -1610,28 +1996,20 @@
       tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
           const target = btn.getAttribute('data-exp-target');
-
-          // Pausar vídeo de Carrefour si cambiamos de empresa
-          document.querySelectorAll('#page-experiencia video').forEach(v => {
-            if (!v.paused) v.pause();
-          });
-
+          document.querySelectorAll('#page-experiencia video').forEach(v => { if (!v.paused) v.pause(); });
           tabBtns.forEach(b => b.classList.toggle('active', b === btn));
-          panels.forEach(p => {
-            p.classList.toggle('active', p.id === `exp-${target}`);
-          });
+          panels.forEach(p => p.classList.toggle('active', p.id === `exp-${target}`));
         });
       });
     }
 
     /* ========================================================================
-       3. MAPA INTERACTIVO INTERNACIONAL (KEDGE & IRLANDA)
+       4. MAPA INTERACTIVO INTERNACIONAL
        ======================================================================== */
     function initInternationalMap() {
       const triggers = document.querySelectorAll('[data-intl-target]');
       const panels = document.querySelectorAll('.intl-panel');
       const switchBtns = document.querySelectorAll('.intl-switch-btn');
-
       if (!triggers.length) return;
 
       function selectDestination(dest) {
@@ -1650,28 +2028,22 @@
         });
       }
 
-      triggers.forEach(el => {
-        el.addEventListener('click', () => {
-          const target = el.getAttribute('data-intl-target');
-          selectDestination(target);
-        });
-      });
+      triggers.forEach(el => el.addEventListener('click', () => selectDestination(el.getAttribute('data-intl-target'))));
     }
 
     /* ========================================================================
-       4. LIGHTBOX PARA FOTOS AMPLIABLES
+       5. LIGHTBOX PARA FOTOS AMPLIABLES
        ======================================================================== */
     function initImageZoomLightbox() {
       const zoomModal = document.getElementById('image-zoom-modal');
       const zoomImg = document.getElementById('zoomed-image');
       const zoomCaption = document.getElementById('zoomed-image-caption');
       const zoomCloseBtn = document.getElementById('image-zoom-close-btn');
-
       if (!zoomModal || !zoomImg) return;
 
       function openZoomModal(src, altText, captionText) {
         zoomImg.src = src;
-        zoomImg.alt = altText || 'Fotografía ampliada';
+        zoomImg.alt = altText || 'Photo';
         if (zoomCaption) zoomCaption.textContent = captionText || altText || '';
         zoomModal.classList.add('active');
         document.body.style.overflow = 'hidden';
@@ -1686,13 +2058,9 @@
       document.querySelectorAll('.zoomable-photo').forEach(img => {
         const triggerZoom = (e) => {
           e.stopPropagation();
-          const highRes = img.getAttribute('data-highres') || img.src;
-          const caption = img.getAttribute('data-caption') || img.alt || '';
-          openZoomModal(highRes, img.alt, caption);
+          openZoomModal(img.getAttribute('data-highres') || img.src, img.alt, img.getAttribute('data-caption') || img.alt || '');
         };
-
         img.addEventListener('click', triggerZoom);
-
         const groupCard = img.closest('.group');
         if (groupCard && !groupCard.classList.contains('video-container-custom')) {
           groupCard.style.cursor = 'zoom-in';
@@ -1704,22 +2072,16 @@
       });
 
       if (zoomCloseBtn) zoomCloseBtn.addEventListener('click', closeZoomModal);
-
       zoomModal.addEventListener('click', (e) => {
-        if (e.target === zoomModal || e.target.classList.contains('lightbox-backdrop-target')) {
-          closeZoomModal();
-        }
+        if (e.target === zoomModal || e.target.classList.contains('lightbox-backdrop-target')) closeZoomModal();
       });
-
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && zoomModal.classList.contains('active')) {
-          closeZoomModal();
-        }
+        if (e.key === 'Escape' && zoomModal.classList.contains('active')) closeZoomModal();
       });
     }
 
     /* ========================================================================
-       5. CARRUSELES (KEDGE & IRLANDA)
+       6. CARRUSELES
        ======================================================================== */
     function initKedgeCarousel() {
       const slides = document.querySelectorAll('.kedge-slide');
@@ -1728,15 +2090,10 @@
       const counter = document.getElementById('kedge-counter');
       if (!slides.length) return;
       let idx = 0;
-
-      function render(i) {
-        slides.forEach((s, n) => {
-          s.classList.toggle('active', n === i);
-          s.style.display = n === i ? 'block' : 'none';
-        });
+      const render = (i) => {
+        slides.forEach((s, n) => { s.classList.toggle('active', n === i); s.style.display = n === i ? 'block' : 'none'; });
         if (counter) counter.textContent = `${i + 1} / ${slides.length}`;
-      }
-
+      };
       if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); idx = (idx - 1 + slides.length) % slides.length; render(idx); });
       if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); idx = (idx + 1) % slides.length; render(idx); });
       render(0);
@@ -1749,22 +2106,17 @@
       const counter = document.getElementById('immersion-counter');
       if (!slides.length) return;
       let idx = 0;
-
-      function render(i) {
-        slides.forEach((s, n) => {
-          s.classList.toggle('active', n === i);
-          s.style.display = n === i ? 'block' : 'none';
-        });
+      const render = (i) => {
+        slides.forEach((s, n) => { s.classList.toggle('active', n === i); s.style.display = n === i ? 'block' : 'none'; });
         if (counter) counter.textContent = `${i + 1} / ${slides.length}`;
-      }
-
+      };
       if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); idx = (idx - 1 + slides.length) % slides.length; render(idx); });
       if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); idx = (idx + 1) % slides.length; render(idx); });
       render(0);
     }
 
     /* ========================================================================
-       6. REPRODUCTORES DE VÍDEO
+       7. REPRODUCTORES DE VÍDEO
        ======================================================================== */
     function initVideoPlayer() {
       const containers = document.querySelectorAll('.video-container-custom');
@@ -1793,17 +2145,13 @@
           allVideos.forEach(v => { if (v !== videoElem && !v.paused) v.pause(); });
           if (overlayBtn) overlayBtn.classList.add('opacity-0', 'pointer-events-none');
         });
-        videoElem.addEventListener('pause', () => {
-          if (overlayBtn) overlayBtn.classList.remove('opacity-0', 'pointer-events-none');
-        });
-        videoElem.addEventListener('ended', () => {
-          if (overlayBtn) overlayBtn.classList.remove('opacity-0', 'pointer-events-none');
-        });
+        videoElem.addEventListener('pause', () => { if (overlayBtn) overlayBtn.classList.remove('opacity-0', 'pointer-events-none'); });
+        videoElem.addEventListener('ended', () => { if (overlayBtn) overlayBtn.classList.remove('opacity-0', 'pointer-events-none'); });
       });
     }
 
     /* ========================================================================
-       7. GESTOR DE GEMINI API KEY EN LOCALSTORAGE
+       8. GEMINI API KEY MANAGER
        ======================================================================== */
     const GEMINI_CONFIG = {
       STORAGE_KEY: 'diana_gemini_api_key',
@@ -1811,13 +2159,8 @@
       DEFAULT_MODEL: 'gemini-1.5-flash'
     };
 
-    function getStoredGeminiKey() {
-      try { return localStorage.getItem(GEMINI_CONFIG.STORAGE_KEY) || ''; } catch (e) { return ''; }
-    }
-
-    function getStoredGeminiModel() {
-      try { return localStorage.getItem(GEMINI_CONFIG.MODEL_KEY) || GEMINI_CONFIG.DEFAULT_MODEL; } catch (e) { return GEMINI_CONFIG.DEFAULT_MODEL; }
-    }
+    function getStoredGeminiKey() { try { return localStorage.getItem(GEMINI_CONFIG.STORAGE_KEY) || ''; } catch (e) { return ''; } }
+    function getStoredGeminiModel() { try { return localStorage.getItem(GEMINI_CONFIG.MODEL_KEY) || GEMINI_CONFIG.DEFAULT_MODEL; } catch (e) { return GEMINI_CONFIG.DEFAULT_MODEL; } }
 
     function saveGeminiKey(key, model) {
       try {
@@ -1830,11 +2173,7 @@
     }
 
     function removeGeminiKey() {
-      try {
-        localStorage.removeItem(GEMINI_CONFIG.STORAGE_KEY);
-        updateGeminiUIState();
-        return true;
-      } catch (e) { return false; }
+      try { localStorage.removeItem(GEMINI_CONFIG.STORAGE_KEY); updateGeminiUIState(); return true; } catch (e) { return false; }
     }
 
     function updateGeminiUIState() {
@@ -1850,17 +2189,17 @@
       if (currentKey) {
         const masked = currentKey.length > 8 ? currentKey.slice(0, 6) + '...' + currentKey.slice(-4) : '••••••••';
         if (statusPill) {
-          statusPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block mr-1"></span>Gemini IA';
+          statusPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block mr-1"></span>Gemini AI';
           statusPill.className = 'text-[10px] px-2 py-0.5 rounded-full gemini-pill-active font-semibold';
         }
-        if (statusLabel) statusLabel.innerHTML = `🟢 Clave activa: <span class="font-mono text-emerald-700">${masked}</span> (${currentModel})`;
+        if (statusLabel) statusLabel.innerHTML = `🟢 Active: <span class="font-mono text-emerald-700">${masked}</span> (${currentModel})`;
         if (keyInput && !keyInput.matches(':focus')) keyInput.value = currentKey;
       } else {
         if (statusPill) {
-          statusPill.textContent = 'Modo Local';
+          statusPill.textContent = CURRENT_LANG === 'en' ? 'Local Mode' : 'Modo Local';
           statusPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-stone-800 border border-stone-700 text-stone-300';
         }
-        if (statusLabel) statusLabel.textContent = '⚪ Modo perfil local activo (sin Gemini API Key)';
+        if (statusLabel) statusLabel.textContent = CURRENT_LANG === 'en' ? '⚪ Local profile mode active' : '⚪ Modo perfil local activo';
         if (keyInput && !keyInput.matches(':focus')) keyInput.value = '';
       }
     }
@@ -1886,16 +2225,14 @@
       }
       if (closeBtn && panel) closeBtn.addEventListener('click', () => panel.classList.add('hidden'));
       if (toggleVisibilityBtn && keyInput) {
-        toggleVisibilityBtn.addEventListener('click', () => {
-          keyInput.type = keyInput.type === 'password' ? 'text' : 'password';
-        });
+        toggleVisibilityBtn.addEventListener('click', () => { keyInput.type = keyInput.type === 'password' ? 'text' : 'password'; });
       }
       if (saveBtn && keyInput && modelSelect) {
         saveBtn.addEventListener('click', () => {
           const rawKey = keyInput.value.trim();
-          if (!rawKey) { showToast('⚠️ Introduce una Gemini API Key válida.'); return; }
+          if (!rawKey) { showToast(CURRENT_LANG === 'en' ? '⚠️ Please enter a valid Gemini API Key.' : '⚠️ Introduce una Gemini API Key válida.'); return; }
           saveGeminiKey(rawKey, modelSelect.value);
-          showToast('✓ Clave Gemini API guardada en localStorage');
+          showToast(CURRENT_LANG === 'en' ? '✓ Gemini API Key saved in localStorage' : '✓ Clave Gemini API guardada en localStorage');
           if (panel) panel.classList.add('hidden');
         });
       }
@@ -1903,28 +2240,27 @@
         deleteBtn.addEventListener('click', () => {
           removeGeminiKey();
           keyInput.value = '';
-          showToast('✓ Clave eliminada. Modo local reactivado');
+          showToast(CURRENT_LANG === 'en' ? '✓ Key removed. Local mode active' : '✓ Clave eliminada. Modo local activo');
           if (panel) panel.classList.add('hidden');
         });
       }
     }
 
     /* ========================================================================
-       8. CHATBOT EN 1ª PERSONA (DIANA ELENA DRAGUNA)
+       9. CHATBOT EN 1ª PERSONA BILINGÜE (ES / EN)
        ======================================================================== */
-    const DIANA_SYSTEM_INSTRUCTION = `Eres Diana Elena Draguna. Respondes siempre en primera persona ("yo", "mi experiencia", "estudié", "automaticé") con un tono profesional, claro y cercano.
-Usa EXCLUSIVAMENTE la información de tu perfil oficial. Nunca inventes experiencias ni conocimientos. Si te preguntan algo que no está en tu perfil, indícalo con sinceridad y ofrece tu Gmail (dragunadianaelena@gmail.com) o WhatsApp (+34 680 19 84 67).
-PERFIL OFICIAL:
-- Educación: Doble Grado en ADE y Título Superior en Data Science en ESIC University (2022-Actualidad, nota 7,1/10). Intercambio Erasmus en KEDGE Business School Bordeaux (Feb-May 2025, nota 8,63/10, Triple Corona). Inmersión lingüística de 1 mes en Bray y Dublín (Irlanda) con Interway.
-- TFG: "Impacto del Liderazgo en Amazon: Cultura, Innovación y Gestión del Talento" (con María José Gutiérrez, tutor Luciano López Gómez). 170 encuestas cuantitativas Likert + entrevistas, filosofía Day 1.
-- Experiencia:
-  1) Centros Comerciales Carrefour (Beca Captación FF&SS, 2026): Automaticé 6 procesos de reporting comercial en Python (Spyder/Pandas) reduciendo 85% el tiempo manual; reporting Carrefour PASS y guías para tiendas.
-  2) Campofrío Food Group (Beca Controlling Área Comercial, Sep 2025 - Feb 2026): Márgenes brutos/netos, cuadros de mando en SAP ERP, IBIS y Excel, auditoría de rappels y cierres contables mensuales.
-  3) Centros El Corte Inglés (Beca Analista de Negocios): Enlace Negocio-TI, mapeo As-Is/To-Be, pruebas UAT, forecasting de demanda.
-- Habilidades: Python (Pandas, NumPy), R, Power BI (DAX, Power Query), Google Analytics 4, SAP ERP, IBIS, Excel Avanzado, Microsoft Azure (AZ-900, AI-900).
-- Certificaciones: AZ-900 (2026), AI-900 (2026), GA4 (2025), Power BI ESIC (2024), Excel Associate (2023).
-- Idiomas: Castellano nativo, Rumano nativo, Inglés C1.
-- Liderazgo & Voluntariado: Capitana de baloncesto en La Salle Sagrado Corazón; natación y tenis en Ciudad de la Raqueta; voluntariado en Comunidad de Sant'Egidio y Residencia Amavir Pozuelo (MásESIC).`;
+    const DIANA_SYSTEM_INSTRUCTION = `You are Diana Elena Draguna. Always answer in the FIRST PERSON ("I", "my experience", "I studied", "I automated" / "yo", "mi experiencia", "estudié", "automaticé") in the same language as the user's question (Spanish or English), with a professional, structured, and warm executive tone.
+Use EXCLUSIVELY your verified profile data below. Never invent experiences or skills. If asked something outside your documented profile, state it honestly and invite them to contact you via Gmail (dragunadianaelena@gmail.com) or WhatsApp (+34 680 19 84 67).
+VERIFIED PROFILE:
+- Education: Dual Degree in Business Administration (BBA) & Data Science at ESIC University (2022-Present, GPA 7.1/10). Erasmus exchange at KEDGE Business School Bordeaux (Feb-May 2025, GPA 8.63/10, Triple Crown). 1-month English immersion in Bray & Dublin (Ireland) with Interway.
+- Bachelor Thesis (TFG): "Impact of Leadership at Amazon: Culture, Innovation & Talent Management" (co-authored with María José Gutiérrez, advisor Luciano López Gómez). 170 quantitative Likert surveys + interviews, Day 1 culture.
+- Work Experience:
+  1) Centros Comerciales Carrefour (Financial Services Acquisition Intern, 2026): Proactively automated 6 commercial reporting processes in Python (Spyder/Pandas), reducing manual work by 85%; Carrefour PASS reporting and store training materials.
+  2) Campofrío Food Group (Commercial Controlling Intern, Sep 2025 - Feb 2026): Gross/net margins, SAP ERP, IBIS, and Excel dashboards, volume rebate (rappel) auditing, and monthly accounting closes.
+  3) Centros El Corte Inglés (Business Analyst Intern): Business-IT liaison, As-Is/To-Be process mapping, UAT testing, demand forecasting.
+- Tech & Certifications: Python (Pandas, NumPy), R, Power BI (DAX, Power Query), Google Analytics 4 (GA4), SAP ERP, IBIS, Advanced Excel, Microsoft Azure (AZ-900 2026, AI-900 2026), GA4 (2025), Power BI ESIC (2024), Excel Associate (2023).
+- Languages: Spanish (Native), Romanian (Native), English (C1).
+- Leadership & Volunteering: Basketball team captain at La Salle Sagrado Corazón; competitive swimming & tennis at Ciudad de la Raqueta; volunteering at Comunidad de Sant'Egidio and Residencia Amavir Pozuelo (MásESIC).`;
 
     function initChatbot() {
       const toggleBtn = document.getElementById('chatbot-toggle-btn');
@@ -1947,14 +2283,12 @@ PERFIL OFICIAL:
       document.querySelectorAll('.chat-chip').forEach(chip => {
         chip.addEventListener('click', () => handleUserMessage(chip.textContent.trim()));
       });
-
       if (messagesContainer) {
         messagesContainer.addEventListener('click', (e) => {
           const chip = e.target.closest('.chat-chip-inline');
           if (chip) handleUserMessage(chip.getAttribute('data-query') || chip.textContent.trim());
         });
       }
-
       if (inputForm && chatInput) {
         inputForm.addEventListener('submit', (e) => {
           e.preventDefault();
@@ -1984,7 +2318,7 @@ PERFIL OFICIAL:
             appendMessage(formatMarkdown(answer), 'bot');
           } catch (err) {
             removeTypingIndicator(typingId);
-            appendErrorMessage(err.message || 'Error de conexión con Gemini API', query);
+            appendErrorMessage(err.message || 'API connection error', query);
           } finally {
             isAwaiting = false;
           }
@@ -1993,7 +2327,7 @@ PERFIL OFICIAL:
             removeTypingIndicator(typingId);
             appendMessage(generateFirstPersonLocalResponse(query), 'bot');
             isAwaiting = false;
-          }, 320);
+          }, 300);
         }
       }
 
@@ -2016,7 +2350,7 @@ PERFIL OFICIAL:
         }
         const data = await response.json();
         const textResult = data.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!textResult) throw new Error('Respuesta vacía de Gemini.');
+        if (!textResult) throw new Error('Empty response from Gemini.');
         return textResult;
       }
 
@@ -2032,11 +2366,11 @@ PERFIL OFICIAL:
         const b = document.createElement('div');
         b.className = 'chat-bubble chat-bubble-error animate-fadeIn space-y-2';
         b.innerHTML = `
-          <div class="font-bold">⚠️ Error de conexión con Google Gemini</div>
+          <div class="font-bold">⚠️ Google Gemini Error</div>
           <p class="text-[11px]">${escapeHtml(errMsg)}</p>
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" class="px-2 py-1 rounded bg-stone-900 text-white text-[11px] font-semibold cursor-pointer" onclick="document.getElementById('chatbot-api-settings-btn').click()">⚙️ Revisar API Key</button>
-            <button type="button" class="chat-chip-inline px-2 py-1 rounded bg-amber-100 text-amber-900 text-[11px] font-semibold cursor-pointer" data-query="${escapeAttr(origQuery)}">🔄 Modo Local</button>
+            <button type="button" class="px-2 py-1 rounded bg-stone-900 text-white text-[11px] font-semibold cursor-pointer" onclick="document.getElementById('chatbot-api-settings-btn').click()">⚙️ API Key</button>
+            <button type="button" class="chat-chip-inline px-2 py-1 rounded bg-amber-100 text-amber-900 text-[11px] font-semibold cursor-pointer" data-query="${escapeAttr(origQuery)}">🔄 Local Mode</button>
           </div>`;
         messagesContainer.appendChild(b);
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
@@ -2057,107 +2391,107 @@ PERFIL OFICIAL:
       function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
       function escapeAttr(t) { return (t || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
       function formatMarkdown(t) {
-        return escapeHtml(t)
-          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-          .replace(/\*(.*?)\*/g, '<em>$1</em>')
-          .replace(/\n\n+/g, '<br><br>')
-          .replace(/\n/g, '<br>');
+        return escapeHtml(t).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>').replace(/\n\n+/g, '<br><br>').replace(/\n/g, '<br>');
       }
-
       function normalizeText(t) {
         return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
       }
 
       const knowledge = {
         estudios: {
-          keys: ['estudio', 'estudiado', 'universidad', 'esic', 'carrera', 'grado', 'data science', 'ade', 'kedge', 'erasmus'],
-          ans: `<strong>Mi Formación Universitaria:</strong><br><br>• <strong>ESIC University (2022 - Actualidad):</strong> Curso el <strong>Doble Grado en ADE y Título Superior en Data Science</strong> (7,1 / 10).<br>• <strong>KEDGE Business School (Bordeaux, 2025):</strong> Completé mi Erasmus con una nota media de <strong>8,63 / 10</strong> cursando asignaturas en inglés.<br>• <strong>Inmersión en Irlanda:</strong> Estancia intensiva con Interway en Bray y Dublín.`
+          keys: ['estudio', 'estudiado', 'study', 'studied', 'universidad', 'university', 'esic', 'carrera', 'degree', 'data science', 'ade', 'kedge', 'erasmus'],
+          es: `<strong>Mi Formación Universitaria:</strong><br><br>• <strong>ESIC University (2022 - Actualidad):</strong> Curso el <strong>Doble Grado en ADE y Título Superior en Data Science</strong> (7,1 / 10).<br>• <strong>KEDGE Business School (Bordeaux, 2025):</strong> Completé mi Erasmus con una nota media de <strong>8,63 / 10</strong>.<br>• <strong>Inmersión en Irlanda:</strong> Estancia intensiva con Interway en Bray y Dublín.`,
+          en: `<strong>My Academic Background:</strong><br><br>• <strong>ESIC University (2022 - Present):</strong> Dual Degree in <strong>Business Administration (BBA) &amp; Data Science</strong> (7.1 / 10).<br>• <strong>KEDGE Business School (Bordeaux, 2025):</strong> Erasmus exchange completed with an <strong>8.63 / 10 GPA</strong>.<br>• <strong>Ireland Immersion:</strong> Intensive 1-month stay in Bray &amp; Dublin with Interway.`
         },
         carrefour: {
-          keys: ['carrefour', 'python', 'pass', 'ffss', 'automatizacion', 'pandas', '85'],
-          ans: `<strong>Mi Experiencia en Carrefour (Beca Captación FF&amp;SS, 2026):</strong><br><br>Automaticé por iniciativa propia <strong>6 procesos de reporting comercial en Python (Spyder / Pandas)</strong>, reduciendo en un <strong>85% el tiempo manual</strong> del equipo. Además gestioné el seguimiento de Carrefour PASS y elaboré guías formativas para hipermercados.`
+          keys: ['carrefour', 'python', 'pass', 'ffss', 'automatizacion', 'automated', 'pandas', '85'],
+          es: `<strong>Mi Experiencia en Carrefour (Beca Captación FF&amp;SS, 2026):</strong><br><br>Automaticé por iniciativa propia <strong>6 procesos de reporting comercial en Python (Spyder / Pandas)</strong>, reduciendo en un <strong>85% el tiempo manual</strong>. También gestioné reporting de Carrefour PASS y guías para hipermercados.`,
+          en: `<strong>My Experience at Carrefour (Financial Services Intern, 2026):</strong><br><br>I proactively automated <strong>6 commercial reporting pipelines in Python (Spyder / Pandas)</strong>, cutting manual work by <strong>85%</strong>, while managing Carrefour PASS reporting and store training guides.`
         },
         campofrio: {
-          keys: ['campofrio', 'sap', 'ibis', 'controlling', 'rappel', 'rappels', 'contable'],
-          ans: `<strong>Mi Experiencia en Campofrío (Beca Controlling Comercial, 2025-2026):</strong><br><br>Realicé el seguimiento de márgenes y rentabilidad en <strong>SAP ERP, IBIS y Excel</strong>, auditoría y liquidación de rappels por volumen y soporte directo en cierres contables mensuales.`
+          keys: ['campofrio', 'sap', 'ibis', 'controlling', 'rappel', 'rappels', 'rebate', 'contable'],
+          es: `<strong>Mi Experiencia en Campofrío (Beca Controlling Comercial, 2025-2026):</strong><br><br>Monitoricé márgenes en <strong>SAP ERP, IBIS y Excel</strong>, realicé auditoría de rappels por volumen y di soporte en cierres contables mensuales.`,
+          en: `<strong>My Experience at Campofrío (Commercial Controlling Intern, 2025-2026):</strong><br><br>Monitored margins across <strong>SAP ERP, IBIS, and Excel</strong>, audited volume rebates (rappels), and supported monthly accounting closes.`
         },
         corteingles: {
-          keys: ['corte ingles', 'uat', 'as is', 'to be', 'analista', 'forecasting'],
-          ans: `<strong>Mi Experiencia en El Corte Inglés (Beca Analista de Negocios):</strong><br><br>Actué como enlace funcional entre Negocio y TI, realizando mapeo de procesos <strong>As-Is / To-Be</strong>, pruebas de aceptación <strong>UAT</strong> y modelos de forecasting de demanda.`
+          keys: ['corte ingles', 'uat', 'as is', 'to be', 'analista', 'analyst', 'forecasting'],
+          es: `<strong>Mi Experiencia en El Corte Inglés (Beca Analista de Negocios):</strong><br><br>Fui enlace funcional entre Negocio y TI, realizando mapeo <strong>As-Is / To-Be</strong>, pruebas <strong>UAT</strong> y modelos de forecasting de demanda.`,
+          en: `<strong>My Experience at El Corte Inglés (Business Analyst Intern):</strong><br><br>Acted as Business-IT liaison, handling <strong>As-Is / To-Be</strong> process mapping, <strong>UAT</strong> testing, and demand forecasting models.`
         },
         experiencia: {
-          keys: ['experiencia', 'trabajo', 'trabajado', 'empresas', 'trayectoria', 'cv'],
-          ans: `<strong>Mi Trayectoria Profesional:</strong><br><br>1. <strong>Carrefour (2026):</strong> Automatización de 6 procesos en Python (-85% tiempo) y Carrefour PASS.<br>2. <strong>Campofrío (2025-2026):</strong> Controlling comercial, SAP/IBIS, rappels y cierres contables.<br>3. <strong>El Corte Inglés:</strong> Analista de negocios TI, procesos As-Is/To-Be, UAT y forecasting.`
+          keys: ['experiencia', 'experience', 'trabajo', 'work', 'empresas', 'companies', 'trayectoria', 'cv'],
+          es: `<strong>Mi Trayectoria Profesional:</strong><br><br>1. <strong>Carrefour (2026):</strong> Automatización de 6 procesos en Python (-85% tiempo).<br>2. <strong>Campofrío (2025-2026):</strong> Controlling comercial, SAP/IBIS, rappels y cierres.<br>3. <strong>El Corte Inglés:</strong> Analista de negocios TI, As-Is/To-Be, UAT y forecasting.`,
+          en: `<strong>My Work Experience:</strong><br><br>1. <strong>Carrefour (2026):</strong> Automated 6 reporting workflows in Python (-85% time).<br>2. <strong>Campofrío (2025-2026):</strong> Commercial controlling, SAP/IBIS, rebates, and monthly closes.<br>3. <strong>El Corte Inglés:</strong> Business-IT analyst, As-Is/To-Be mapping, UAT, and forecasting.`
         },
         tfg: {
-          keys: ['tfg', 'amazon', 'fin de grado', '170', 'liderazgo'],
-          ans: `<strong>Mi TFG: “Impacto del Liderazgo en Amazon”</strong><br><br>Investigación empírica realizada junto a María José Gutiérrez bajo la tutoría de Luciano López Gómez. Analicé <strong>170 encuestas cuantitativas</strong> y entrevistas sobre la cultura <em>Day 1</em> de Jeff Bezos. Puedes previsualizarlo o descargarlo en la página <strong>Educación &amp; TFG</strong>.`
+          keys: ['tfg', 'thesis', 'amazon', 'fin de grado', '170', 'liderazgo', 'leadership'],
+          es: `<strong>Mi TFG: “Impacto del Liderazgo en Amazon”</strong><br><br>Investigación empírica sobre la cultura <em>Day 1</em> con <strong>170 encuestas cuantitativas</strong> y entrevistas. Puedes previsualizarlo o descargarlo en <strong>Educación &amp; TFG</strong>.`,
+          en: `<strong>My Bachelor Thesis: “Impact of Leadership at Amazon”</strong><br><br>Empirical research on Amazon's <em>Day 1</em> culture based on <strong>170 quantitative surveys</strong> and interviews. Preview or download it on the <strong>Education &amp; Thesis</strong> page.`
         },
         habilidades: {
-          keys: ['herramientas', 'habilidades', 'dominas', 'power bi', 'azure', 'excel', 'ga4', 'r', 'certificaciones'],
-          ans: `<strong>Mis Herramientas &amp; Certificaciones:</strong><br><br>• <strong>Datos &amp; Código:</strong> Python (Pandas, NumPy), R, Power BI (DAX), GA4.<br>• <strong>ERP &amp; Finanzas:</strong> SAP ERP, IBIS, Excel Avanzado.<br>• <strong>Cloud &amp; Procesos:</strong> Azure AZ-900 y AI-900, As-Is/To-Be, UAT.`
+          keys: ['herramientas', 'tools', 'habilidades', 'skills', 'dominas', 'use', 'power bi', 'azure', 'excel', 'ga4', 'certificaciones'],
+          es: `<strong>Mis Herramientas &amp; Certificaciones:</strong><br><br>• <strong>Datos &amp; Código:</strong> Python (Pandas, NumPy), R, Power BI (DAX), GA4.<br>• <strong>ERP &amp; Finanzas:</strong> SAP ERP, IBIS, Excel Avanzado.<br>• <strong>Cloud &amp; Procesos:</strong> Azure AZ-900 y AI-900, As-Is/To-Be, UAT.`,
+          en: `<strong>My Tools &amp; Certifications:</strong><br><br>• <strong>Data &amp; Code:</strong> Python (Pandas, NumPy), R, Power BI (DAX), GA4.<br>• <strong>ERP &amp; Finance:</strong> SAP ERP, IBIS, Advanced Excel.<br>• <strong>Cloud &amp; Processes:</strong> Azure AZ-900 &amp; AI-900, As-Is/To-Be, UAT.`
         },
         contratar: {
-          keys: ['contratar', 'contratarte', 'valor', 'aportas', 'diferencial', 'fortalezas', 'dificil', 'reto'],
-          ans: `<strong>¿Por qué incorporarme a tu equipo?</strong><br><br>Uno la visión de negocio (ADE) con la ejecución técnica (Data Science). En Carrefour resolví cuellos de botella programando 6 procesos en Python (-85% tiempo), en Campofrío aporté rigor en cierres SAP y mantengo una nota internacional de 8,63 en KEDGE.`
+          keys: ['contratar', 'contratarte', 'hire', 'valor', 'value', 'diferencial', 'why'],
+          es: `<strong>¿Por qué incorporarme a tu equipo?</strong><br><br>Uno la visión de negocio (ADE) con la ejecución técnica (Data Science): en Carrefour automaticé 6 procesos en Python (-85% tiempo), en Campofrío aporté rigor en cierres SAP y mantengo un 8,63 en KEDGE.`,
+          en: `<strong>Why hire me?</strong><br><br>I combine business strategy (BBA) with technical execution (Data Science): automated 6 Python workflows at Carrefour (-85% manual time), delivered SAP controlling rigor at Campofrío, and earned an 8.63/10 GPA at KEDGE.`
         }
       };
 
       function generateFirstPersonLocalResponse(raw) {
         const q = normalizeText(raw);
         let best = null, bestScore = 0;
-        for (const [k, item] of Object.entries(knowledge)) {
+        for (const item of Object.values(knowledge)) {
           let score = 0;
           for (const kw of item.keys) { if (q.includes(kw)) score += 2; }
-          if (score > bestScore) { bestScore = score; best = item.ans; }
+          if (score > bestScore) { bestScore = score; best = item[CURRENT_LANG] || item.es; }
         }
         if (best) return best;
 
-        return `No tengo ese dato específico registrado en mi perfil público de este portfolio. Estaré encantada de responderte personalmente por <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-semibold">Gmail</a> o <a href="https://wa.me/34680198467" target="_blank" class="text-amber-700 underline font-semibold">WhatsApp (+34 680 19 84 67)</a>.`;
+        return CURRENT_LANG === 'en'
+          ? `That specific detail isn't listed in my public portfolio. I'd be happy to answer directly via <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-semibold">Gmail</a> or <a href="https://wa.me/34680198467" target="_blank" class="text-amber-700 underline font-semibold">WhatsApp (+34 680 19 84 67)</a>.`
+          : `No tengo ese dato específico registrado en mi perfil público. Estaré encantada de responderte personalmente por <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-semibold">Gmail</a> o <a href="https://wa.me/34680198467" target="_blank" class="text-amber-700 underline font-semibold">WhatsApp (+34 680 19 84 67)</a>.`;
       }
     }
 
     /* ========================================================================
-       9. MODALES (TFG & CERTIFICACIONES)
+       10. MODALES (TFG & CERTIFICACIONES)
        ======================================================================== */
-    const modalDatabase = {
-      tfg: {
-        tag: 'TRABAJO DE FIN DE GRADO (TFG)',
-        title: 'Impacto del Liderazgo en Amazon',
-        subtitle: 'Grado en ADE · ESIC University (2025/2026)',
-        badge: '170 Encuestas · 37 Páginas',
-        content: `
-          <div class="space-y-4 text-xs sm:text-sm text-stone-700">
-            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1">
-              <div class="flex flex-wrap justify-between text-xs">
-                <span class="font-bold text-amber-900">Autoras: Diana Elena Draguna &amp; María José Gutiérrez</span>
-                <span class="font-mono text-stone-500">Tutor: Luciano López Gómez</span>
-              </div>
-              <p class="font-bold text-stone-900">“Impacto del Liderazgo en Amazon: Cultura, Innovación y Gestión del Talento”</p>
-            </div>
-            <p class="text-xs leading-relaxed">Estudio empírico que evalúa cómo la filosofía transformacional de Jeff Bezos y la cultura <em>Day 1</em> impulsan la innovación continua y la gestión del talento a escala global, combinando 170 encuestas cuantitativas Likert con entrevistas cualitativas.</p>
-            <div class="text-center pt-2">
-              <a href="tfg%20DEFINNITIVO%20.pdf" download="TFG_Diana_Elena_Draguna_Liderazgo_Amazon.pdf" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-bold text-xs shadow-md">
-                ⬇️ Descargar Memoria Completa del TFG (PDF · 1.0 MB)
-              </a>
-            </div>
-          </div>`
-      },
-      certifications: {
-        tag: 'CREDENCIALES OFICIALES',
-        title: '5 Certificaciones Tecnológicas y Profesionales',
-        subtitle: 'Microsoft, Google y ESIC University',
-        badge: 'Cloud · IA · Analytics · BI',
-        content: `
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-amber-800 block mb-1">Microsoft Azure Fundamentals (AZ-900, 2026)</strong>Arquitectura cloud, gobernanza del dato y modelos de coste.</div>
-            <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-amber-800 block mb-1">Microsoft Azure AI Fundamentals (AI-900, 2026)</strong>Machine Learning, Computer Vision e IA responsable.</div>
-            <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-teal-800 block mb-1">Google Analytics Certificate (GA4, 2025)</strong>Medición de eventos, embudos y atribución digital.</div>
-            <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-teal-800 block mb-1">Power BI Dashboard Creation (ESIC, 2024)</strong>Modelado en DAX, Power Query y cuadros de mando.</div>
-            <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50 md:col-span-2"><strong class="text-stone-900 block mb-1">Microsoft Excel Associate (2023)</strong>Fórmulas avanzadas, modelado financiero y tablas dinámicas.</div>
-          </div>`
+    function getModalData(key) {
+      if (key === 'tfg') {
+        return CURRENT_LANG === 'en' ? {
+          tag: 'BACHELOR THESIS (TFG)',
+          title: 'Impact of Leadership at Amazon',
+          subtitle: 'Bachelor in Business Administration · ESIC University (2025/2026)',
+          badge: '170 Surveys · 37 Pages',
+          content: `<div class="space-y-4 text-xs sm:text-sm text-stone-700"><div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1"><div class="flex flex-wrap justify-between text-xs"><span class="font-bold text-amber-900">Authors: Diana Elena Draguna &amp; María José Gutiérrez</span><span class="font-mono text-stone-500">Advisor: Luciano López Gómez</span></div><p class="font-bold text-stone-900">“Impact of Leadership at Amazon: Culture, Innovation &amp; Talent Management”</p></div><p class="text-xs leading-relaxed">Empirical study evaluating how Jeff Bezos’s transformational leadership and <em>Day 1</em> culture drive continuous innovation and talent management globally, combining 170 quantitative Likert surveys with qualitative interviews.</p><div class="text-center pt-2"><a href="tfg%20DEFINNITIVO%20.pdf" download="TFG_Diana_Elena_Draguna_Liderazgo_Amazon.pdf" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-bold text-xs shadow-md">⬇️ Download Full Thesis (PDF · 1.0 MB)</a></div></div>`
+        } : {
+          tag: 'TRABAJO DE FIN DE GRADO (TFG)',
+          title: 'Impacto del Liderazgo en Amazon',
+          subtitle: 'Grado en ADE · ESIC University (2025/2026)',
+          badge: '170 Encuestas · 37 Páginas',
+          content: `<div class="space-y-4 text-xs sm:text-sm text-stone-700"><div class="p-4 rounded-xl bg-amber-50 border border-amber-200 space-y-1"><div class="flex flex-wrap justify-between text-xs"><span class="font-bold text-amber-900">Autoras: Diana Elena Draguna &amp; María José Gutiérrez</span><span class="font-mono text-stone-500">Tutor: Luciano López Gómez</span></div><p class="font-bold text-stone-900">“Impacto del Liderazgo en Amazon: Cultura, Innovación y Gestión del Talento”</p></div><p class="text-xs leading-relaxed">Estudio empírico que evalúa cómo la filosofía transformacional de Jeff Bezos y la cultura <em>Day 1</em> impulsan la innovación continua y la gestión del talento a escala global, combinando 170 encuestas cuantitativas Likert con entrevistas cualitativas.</p><div class="text-center pt-2"><a href="tfg%20DEFINNITIVO%20.pdf" download="TFG_Diana_Elena_Draguna_Liderazgo_Amazon.pdf" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-600 text-white font-bold text-xs shadow-md">⬇️ Descargar Memoria Completa del TFG (PDF · 1.0 MB)</a></div></div>`
+        };
       }
-    };
+      if (key === 'certifications') {
+        return CURRENT_LANG === 'en' ? {
+          tag: 'OFFICIAL CREDENTIALS',
+          title: '5 Technical & Professional Certifications',
+          subtitle: 'Microsoft, Google & ESIC University',
+          badge: 'Cloud · AI · Analytics · BI',
+          content: `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"><div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-amber-800 block mb-1">Microsoft Azure Fundamentals (AZ-900, 2026)</strong>Cloud architecture, data governance, and cost models.</div><div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-amber-800 block mb-1">Microsoft Azure AI Fundamentals (AI-900, 2026)</strong>Machine Learning, Computer Vision, and responsible AI.</div><div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-teal-800 block mb-1">Google Analytics Certificate (GA4, 2025)</strong>Event tracking, conversion funnels, and attribution.</div><div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-teal-800 block mb-1">Power BI Dashboard Creation (ESIC, 2024)</strong>DAX data modeling, Power Query, and executive dashboards.</div><div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50 md:col-span-2"><strong class="text-stone-900 block mb-1">Microsoft Excel Associate (2023)</strong>Advanced formulas, financial modeling, and pivot tables.</div></div>`
+        } : {
+          tag: 'CREDENCIALES OFICIALES',
+          title: '5 Certificaciones Tecnológicas y Profesionales',
+          subtitle: 'Microsoft, Google y ESIC University',
+          badge: 'Cloud · IA · Analytics · BI',
+          content: `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"><div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-amber-800 block mb-1">Microsoft Azure Fundamentals (AZ-900, 2026)</strong>Arquitectura cloud, gobernanza del dato y modelos de coste.</div><div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-amber-800 block mb-1">Microsoft Azure AI Fundamentals (AI-900, 2026)</strong>Machine Learning, Computer Vision e IA responsable.</div><div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-teal-800 block mb-1">Google Analytics Certificate (GA4, 2025)</strong>Medición de eventos, embudos y atribución digital.</div><div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50"><strong class="text-teal-800 block mb-1">Power BI Dashboard Creation (ESIC, 2024)</strong>Modelado en DAX, Power Query y cuadros de mando.</div><div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50 md:col-span-2"><strong class="text-stone-900 block mb-1">Microsoft Excel Associate (2023)</strong>Fórmulas avanzadas, modelado financiero y tablas dinámicas.</div></div>`
+        };
+      }
+      return null;
+    }
 
     function initModalSystem() {
       const modalBackdrop = document.getElementById('evidence-modal');
@@ -2172,7 +2506,7 @@ PERFIL OFICIAL:
       document.querySelectorAll('[data-evidence]').forEach(trigger => {
         trigger.addEventListener('click', (e) => {
           e.preventDefault();
-          const data = modalDatabase[trigger.getAttribute('data-evidence')];
+          const data = getModalData(trigger.getAttribute('data-evidence'));
           if (data) {
             modalTag.textContent = data.tag;
             modalTitle.textContent = data.title;
@@ -2185,27 +2519,23 @@ PERFIL OFICIAL:
         });
       });
 
-      function closeModal() {
-        modalBackdrop.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-
+      const closeModal = () => { modalBackdrop.classList.remove('active'); document.body.style.overflow = ''; };
       if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
       modalBackdrop.addEventListener('click', (e) => { if (e.target === modalBackdrop) closeModal(); });
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalBackdrop.classList.contains('active')) closeModal(); });
     }
 
     /* ========================================================================
-       10. PORTAPAPELES & TOAST
+       11. PORTAPAPELES & TOAST
        ======================================================================== */
     function initClipboardButtons() {
       document.querySelectorAll('.copy-phone-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           navigator.clipboard.writeText('+34680198467').then(() => {
-            showToast('✓ Teléfono copiado: +34 680 19 84 67');
+            showToast(CURRENT_LANG === 'en' ? '✓ Phone copied: +34 680 19 84 67' : '✓ Teléfono copiado: +34 680 19 84 67');
           }).catch(() => {
-            showToast('📞 Teléfono: +34 680 19 84 67');
+            showToast('📞 +34 680 19 84 67');
           });
         });
       });
