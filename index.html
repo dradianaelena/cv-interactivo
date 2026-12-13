@@ -1076,6 +1076,16 @@
                 <span class="text-xs font-extrabold text-stone-900">Bray &amp; Dublín (Interway)</span>
               </button>
             </div>
+
+            <!-- Accesos directos a Google Street View (Muñequito por las calles) -->
+            <div class="mt-2.5 pt-2.5 border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+              <span class="font-bold text-stone-700" data-i18n="intl.sv.label">🚶 Street View calles:</span>
+              <div class="flex flex-wrap gap-1.5">
+                <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=53.2026,-6.0975" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-teal-50 border border-teal-200 text-teal-800 font-semibold hover:bg-teal-100 transition-colors">🇮🇪 Bray ↗</a>
+                <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=44.8414,-0.5697" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 font-semibold hover:bg-amber-100 transition-colors">🇫🇷 Bordeaux ↗</a>
+                <a href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=40.4203,-3.7058" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-stone-100 border border-stone-200 text-stone-800 font-semibold hover:bg-stone-200 transition-colors">🇪🇸 Madrid ↗</a>
+              </div>
+            </div>
           </div>
 
           <div class="lg:col-span-7 glass-panel p-5 rounded-2xl">
@@ -1655,6 +1665,7 @@
         'intl.map.hint': '📍 Haz clic en un destino del mapa',
         'intl.map.region': 'Europa Occidental',
         'intl.btn.irlanda': 'IRLANDA · 1.450 KM',
+        'intl.sv.label': '🚶 Street View calles:',
         'intl.btn.360': 'Vista 360°',
         'intl.kedge.btn360': 'Explorar Bordeaux 360°',
         'intl.irlanda.btn360': 'Explorar Bray & Dublín 360°',
@@ -1727,8 +1738,8 @@
         'chat.status': 'Online · Respondo en 1ª persona',
         'chat.placeholder': 'Haz una pregunta a Diana...',
         'gemini.desc': 'Introduce tu propia <strong>Gemini API Key</strong> para respuestas generativas en tiempo real. Se guarda solo en tu navegador (<code>localStorage</code>).',
-        'gemini.save': 'Guardar Clave',
-        'gemini.del': 'Eliminar',
+        'gemini.save': 'Guardar API Key',
+        'gemini.del': 'Usar sin API',
         'chip.1': '¿Qué has estudiado?',
         'chip.2': '¿Cuál es tu experiencia?',
         'chip.3': '¿Qué hiciste en Carrefour?',
@@ -1832,6 +1843,7 @@
         'intl.map.hint': '📍 Click a destination pin on the map',
         'intl.map.region': 'Western Europe',
         'intl.btn.irlanda': 'IRELAND · 1,450 KM',
+        'intl.sv.label': '🚶 Street View streets:',
         'intl.btn.360': '360° View',
         'intl.kedge.btn360': 'Explore Bordeaux 360°',
         'intl.irlanda.btn360': 'Explore Bray & Dublin 360°',
@@ -1904,8 +1916,8 @@
         'chat.status': 'Online · 1st-person responses',
         'chat.placeholder': 'Ask Diana a question...',
         'gemini.desc': 'Enter your own <strong>Gemini API Key</strong> for live generative answers. Stored strictly in your browser (<code>localStorage</code>).',
-        'gemini.save': 'Save Key',
-        'gemini.del': 'Remove',
+        'gemini.save': 'Save API Key',
+        'gemini.del': 'Use without API',
         'chip.1': 'What did you study?',
         'chip.2': 'What is your experience?',
         'chip.3': 'What did you do at Carrefour?',
@@ -2232,13 +2244,19 @@ VERIFIED PROFILE:
       toggleBtn.addEventListener('click', () => { chatWindow.classList.toggle('open'); if (chatWindow.classList.contains('open') && chatInput) chatInput.focus(); });
       if (closeBtn) closeBtn.addEventListener('click', () => chatWindow.classList.remove('open'));
       document.querySelectorAll('.chat-chip').forEach(chip => chip.addEventListener('click', () => handleUserMessage(chip.textContent.trim())));
-      if (messagesContainer) messagesContainer.addEventListener('click', (e) => { const chip = e.target.closest('.chat-chip-inline'); if (chip) handleUserMessage(chip.getAttribute('data-query') || chip.textContent.trim()); });
+      if (messagesContainer) messagesContainer.addEventListener('click', (e) => {
+        const chip = e.target.closest('.chat-chip-inline');
+        if (chip) {
+          const forceLocal = chip.getAttribute('data-force-local') === 'true';
+          handleUserMessage(chip.getAttribute('data-query') || chip.textContent.trim(), forceLocal);
+        }
+      });
       if (inputForm && chatInput) inputForm.addEventListener('submit', (e) => { e.preventDefault(); const text = chatInput.value.trim(); if (!text || isAwaiting) return; chatInput.value = ''; handleUserMessage(text); });
 
-      async function handleUserMessage(query) {
+      async function handleUserMessage(query, forceLocal = false) {
         if (!query || isAwaiting) return;
         isAwaiting = true; appendMessage(escapeHtml(query), 'user');
-        const typingId = appendTypingIndicator(), apiKey = getStoredGeminiKey(), model = getStoredGeminiModel();
+        const typingId = appendTypingIndicator(), apiKey = forceLocal ? '' : getStoredGeminiKey(), model = getStoredGeminiModel();
         if (apiKey) {
           try {
             const answer = await callGeminiApi(query, apiKey, model, chatHistory);
@@ -2269,7 +2287,9 @@ VERIFIED PROFILE:
       function appendMessage(html, sender) { const b = document.createElement('div'); b.className = `chat-bubble ${sender === 'user' ? 'chat-bubble-user' : 'chat-bubble-bot'} animate-fadeIn`; b.innerHTML = html; messagesContainer.appendChild(b); messagesContainer.scrollTop = messagesContainer.scrollHeight; }
       function appendErrorMessage(errMsg, origQuery) {
         const b = document.createElement('div'); b.className = 'chat-bubble chat-bubble-error animate-fadeIn space-y-2';
-        b.innerHTML = `<div class="font-bold">⚠️ Google Gemini Error</div><p class="text-[11px]">${escapeHtml(errMsg)}</p><div class="flex flex-wrap gap-1.5"><button type="button" class="px-2 py-1 rounded bg-stone-900 text-white text-[11px] font-semibold cursor-pointer" onclick="document.getElementById('chatbot-api-settings-btn').click()">⚙️ API Key</button><button type="button" class="chat-chip-inline px-2 py-1 rounded bg-amber-100 text-amber-900 text-[11px] font-semibold cursor-pointer" data-query="${escapeAttr(origQuery)}">🔄 Local Mode</button></div>`;
+        const btnLocalLabel = CURRENT_LANG === 'en' ? '🔄 Answer without API (Local)' : '🔄 Responder sin API (Modo Local)';
+        const btnKeyLabel = CURRENT_LANG === 'en' ? '⚙️ Review API Key' : '⚙️ Revisar API Key';
+        b.innerHTML = `<div class="font-bold">⚠️ Google Gemini Error</div><p class="text-[11px]">${escapeHtml(errMsg)}</p><div class="flex flex-wrap gap-1.5"><button type="button" class="px-2 py-1 rounded bg-stone-900 text-white text-[11px] font-semibold cursor-pointer" onclick="document.getElementById('chatbot-api-settings-btn').click()">${btnKeyLabel}</button><button type="button" class="chat-chip-inline px-2 py-1 rounded bg-amber-100 text-amber-900 text-[11px] font-semibold cursor-pointer" data-force-local="true" data-query="${escapeAttr(origQuery)}">${btnLocalLabel}</button></div>`;
         messagesContainer.appendChild(b); messagesContainer.scrollTop = messagesContainer.scrollHeight;
       }
       function appendTypingIndicator() { const id = 'typing-' + Date.now(); const el = document.createElement('div'); el.id = id; el.className = 'chat-bubble chat-bubble-bot flex items-center gap-1.5 py-2.5'; el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-stone-500 animate-bounce"></span><span class="w-1.5 h-1.5 rounded-full bg-stone-500 animate-bounce [animation-delay:0.2s]"></span><span class="w-1.5 h-1.5 rounded-full bg-stone-500 animate-bounce [animation-delay:0.4s]"></span>`; messagesContainer.appendChild(el); messagesContainer.scrollTop = messagesContainer.scrollHeight; return id; }
@@ -2280,14 +2300,84 @@ VERIFIED PROFILE:
       function normalizeText(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
 
       const knowledge = {
-        estudios: { keys: ['estudio', 'estudiado', 'study', 'studied', 'universidad', 'university', 'esic', 'carrera', 'degree', 'data science', 'ade', 'kedge', 'erasmus'], es: `<strong>Mi Formación Universitaria:</strong><br><br>• <strong>ESIC University (2022 - Actualidad):</strong> Curso el <strong>Doble Grado en ADE y Título Superior en Data Science</strong> (7,1 / 10).<br>• <strong>KEDGE Business School (Bordeaux, 2025):</strong> Completé mi Erasmus con una nota media de <strong>8,63 / 10</strong>.<br>• <strong>Inmersión en Irlanda:</strong> Estancia intensiva con Interway en Bray y Dublín.`, en: `<strong>My Academic Background:</strong><br><br>• <strong>ESIC University (2022 - Present):</strong> Dual Degree in <strong>Business Administration (BBA) &amp; Data Science</strong> (7.1 / 10).<br>• <strong>KEDGE Business School (Bordeaux, 2025):</strong> Erasmus exchange completed with an <strong>8.63 / 10 GPA</strong>.<br>• <strong>Ireland Immersion:</strong> Intensive 1-month stay in Bray &amp; Dublin with Interway.` },
-        carrefour: { keys: ['carrefour', 'python', 'pass', 'ffss', 'automatizacion', 'automated', 'pandas', '85'], es: `<strong>Mi Experiencia en Carrefour (Beca Captación FF&amp;SS, 2026):</strong><br><br>Automaticé por iniciativa propia <strong>6 procesos de reporting comercial en Python (Spyder / Pandas)</strong>, reduciendo en un <strong>85% el tiempo manual</strong>. También gestioné reporting de Carrefour PASS y guías para hipermercados.`, en: `<strong>My Experience at Carrefour (Financial Services Intern, 2026):</strong><br><br>I proactively automated <strong>6 commercial reporting pipelines in Python (Spyder / Pandas)</strong>, cutting manual work by <strong>85%</strong>, while managing Carrefour PASS reporting and store training guides.` },
-        campofrio: { keys: ['campofrio', 'sap', 'ibis', 'controlling', 'rappel', 'rappels', 'rebate', 'contable'], es: `<strong>Mi Experiencia en Campofrío (Beca Controlling Comercial, 2025-2026):</strong><br><br>Monitoricé márgenes en <strong>SAP ERP, IBIS y Excel</strong>, realicé auditoría de rappels por volumen y di soporte en cierres contables mensuales.`, en: `<strong>My Experience at Campofrío (Commercial Controlling Intern, 2025-2026):</strong><br><br>Monitored margins across <strong>SAP ERP, IBIS, and Excel</strong>, audited volume rebates (rappels), and supported monthly accounting closes.` },
-        corteingles: { keys: ['corte ingles', 'uat', 'as is', 'to be', 'analista', 'analyst', 'forecasting'], es: `<strong>Mi Experiencia en El Corte Inglés (Beca Analista de Negocios):</strong><br><br>Fui enlace funcional entre Negocio y TI, realizando mapeo <strong>As-Is / To-Be</strong>, pruebas <strong>UAT</strong> y modelos de forecasting de demanda.`, en: `<strong>My Experience at El Corte Inglés (Business Analyst Intern):</strong><br><br>Acted as Business-IT liaison, handling <strong>As-Is / To-Be</strong> process mapping, <strong>UAT</strong> testing, and demand forecasting models.` },
-        experiencia: { keys: ['experiencia', 'experience', 'trabajo', 'work', 'empresas', 'companies', 'trayectoria', 'cv'], es: `<strong>Mi Trayectoria Profesional:</strong><br><br>1. <strong>Carrefour (2026):</strong> Automatización de 6 procesos en Python (-85% tiempo).<br>2. <strong>Campofrío (2025-2026):</strong> Controlling comercial, SAP/IBIS, rappels y cierres.<br>3. <strong>El Corte Inglés:</strong> Analista de negocios TI, As-Is/To-Be, UAT y forecasting.`, en: `<strong>My Work Experience:</strong><br><br>1. <strong>Carrefour (2026):</strong> Automated 6 reporting workflows in Python (-85% time).<br>2. <strong>Campofrío (2025-2026):</strong> Commercial controlling, SAP/IBIS, rebates, and monthly closes.<br>3. <strong>El Corte Inglés:</strong> Business-IT analyst, As-Is/To-Be mapping, UAT, and forecasting.` },
-        tfg: { keys: ['tfg', 'thesis', 'amazon', 'fin de grado', '170', 'liderazgo', 'leadership'], es: `<strong>Mi TFG: “Impacto del Liderazgo en Amazon”</strong><br><br>Investigación empírica sobre la cultura <em>Day 1</em> con <strong>170 encuestas cuantitativas</strong> y entrevistas. Puedes previsualizarlo o descargarlo en <strong>Educación &amp; TFG</strong>.`, en: `<strong>My Bachelor Thesis: “Impact of Leadership at Amazon”</strong><br><br>Empirical research on Amazon's <em>Day 1</em> culture based on <strong>170 quantitative surveys</strong> and interviews. Preview or download it on the <strong>Education &amp; Thesis</strong> page.` },
-        habilidades: { keys: ['herramientas', 'tools', 'habilidades', 'skills', 'dominas', 'use', 'power bi', 'azure', 'excel', 'ga4', 'certificaciones'], es: `<strong>Mis Herramientas &amp; Certificaciones:</strong><br><br>• <strong>Datos &amp; Código:</strong> Python (Pandas, NumPy), R, Power BI (DAX), GA4.<br>• <strong>ERP &amp; Finanzas:</strong> SAP ERP, IBIS, Excel Avanzado.<br>• <strong>Cloud &amp; Procesos:</strong> Azure AZ-900 y AI-900, As-Is/To-Be, UAT.`, en: `<strong>My Tools &amp; Certifications:</strong><br><br>• <strong>Data &amp; Code:</strong> Python (Pandas, NumPy), R, Power BI (DAX), GA4.<br>• <strong>ERP &amp; Finance:</strong> SAP ERP, IBIS, Advanced Excel.<br>• <strong>Cloud &amp; Processes:</strong> Azure AZ-900 &amp; AI-900, As-Is/To-Be, UAT.` },
-        contratar: { keys: ['contratar', 'contratarte', 'hire', 'valor', 'value', 'diferencial', 'why'], es: `<strong>¿Por qué incorporarme a tu equipo?</strong><br><br>Uno la visión de negocio (ADE) con la ejecución técnica (Data Science): en Carrefour automaticé 6 procesos en Python (-85% tiempo), en Campofrío aporté rigor en cierres SAP y mantengo un 8,63 en KEDGE.`, en: `<strong>Why hire me?</strong><br><br>I combine business strategy (BBA) with technical execution (Data Science): automated 6 Python workflows at Carrefour (-85% manual time), delivered SAP controlling rigor at Campofrío, and earned an 8.63/10 GPA at KEDGE.` }
+        identidad: {
+          phrases: ['como se llama', 'como te llamas', 'cual es tu nombre', 'quien eres', 'quien es esta chica', 'quien es ella', 'what is your name', 'who are you', 'who is she'],
+          keys: ['nombre', 'llama', 'llamas', 'quien', 'chica', 'diana', 'apellido', 'presentate', 'name'],
+          es: `¡Me llamo <strong>Diana Elena Draguna</strong>! 👋<br><br>Estudio el <strong>Doble Grado en ADE y Título Superior en Data Science</strong> en ESIC University (Madrid) y cuento con experiencia práctica en <strong>Carrefour, Campofrío y El Corte Inglés</strong>.`,
+          en: `My name is <strong>Diana Elena Draguna</strong>! 👋<br><br>I’m pursuing a <strong>Dual Degree in Business Administration (BBA) &amp; Data Science</strong> at ESIC University (Madrid), with hands-on experience at <strong>Carrefour, Campofrío, and El Corte Inglés</strong>.`
+        },
+        saludo: {
+          phrases: ['buenos dias', 'buenas tardes', 'buenas noches', 'que tal', 'como estas', 'how are you'],
+          keys: ['hola', 'hello', 'hi', 'hey', 'saludos'],
+          es: `¡Hola! 👋 Soy <strong>Diana Elena Draguna</strong>. ¿En qué puedo ayudarte hoy? Puedes preguntarme sobre mi formación en ESIC y KEDGE, mi experiencia en Carrefour, Campofrío y El Corte Inglés, mi TFG o mis herramientas técnicas.`,
+          en: `Hi! 👋 I’m <strong>Diana Elena Draguna</strong>. How can I help you today? Feel free to ask about my studies at ESIC &amp; KEDGE, my experience at Carrefour, Campofrío, and El Corte Inglés, my thesis, or my tech stack.`
+        },
+        contacto: {
+          phrases: ['donde vives', 'donde vive', 'como contactar', 'hablar contigo', 'datos de contacto', 'how to contact', 'where do you live'],
+          keys: ['contacto', 'contactar', 'telefono', 'correo', 'email', 'gmail', 'whatsapp', 'linkedin', 'madrid', 'vives', 'vive', 'contact', 'phone'],
+          es: `<strong>Mis Canales de Contacto Directo (Madrid, España):</strong><br><br>• <strong>Gmail:</strong> <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-semibold">dragunadianaelena@gmail.com</a><br>• <strong>WhatsApp / Teléfono:</strong> <a href="https://wa.me/34680198467" target="_blank" class="text-amber-700 underline font-semibold">+34 680 19 84 67</a><br>• <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/dianaelenadraguna" target="_blank" class="text-amber-700 underline font-semibold">/in/dianaelenadraguna</a>`,
+          en: `<strong>My Direct Contact Channels (Madrid, Spain):</strong><br><br>• <strong>Gmail:</strong> <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-semibold">dragunadianaelena@gmail.com</a><br>• <strong>WhatsApp / Phone:</strong> <a href="https://wa.me/34680198467" target="_blank" class="text-amber-700 underline font-semibold">+34 680 19 84 67</a><br>• <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/dianaelenadraguna" target="_blank" class="text-amber-700 underline font-semibold">/in/dianaelenadraguna</a>`
+        },
+        idiomas: {
+          phrases: ['que idiomas', 'hablas ingles', 'nivel de ingles', 'which languages', 'speak english'],
+          keys: ['idioma', 'idiomas', 'ingles', 'rumano', 'castellano', 'espanol', 'trilingue', 'language', 'languages', 'english'],
+          es: `<strong>Mi Perfil Lingüístico Trilingüe:</strong><br><br>• <strong>Castellano:</strong> Nativo.<br>• <strong>Rumano:</strong> Nativo.<br>• <strong>Inglés:</strong> Nivel <strong>C1 Profesional</strong> (acreditado con mi intercambio Erasmus en KEDGE Bordeaux y mi inmersión en Bray &amp; Dublín).`,
+          en: `<strong>My Trilingual Profile:</strong><br><br>• <strong>Spanish:</strong> Native.<br>• <strong>Romanian:</strong> Native.<br>• <strong>English:</strong> <strong>C1 Professional</strong> (proven through my Erasmus exchange at KEDGE Bordeaux and my immersion stay in Bray &amp; Dublin).`
+        },
+        estudios: {
+          phrases: ['que has estudiado', 'donde estudias', 'doble grado', 'what did you study'],
+          keys: ['estudio', 'estudiado', 'study', 'studied', 'universidad', 'university', 'esic', 'carrera', 'degree', 'data science', 'ade', 'kedge', 'erasmus', 'nota'],
+          es: `<strong>Mi Formación Universitaria:</strong><br><br>• <strong>ESIC University (2022 - Actualidad):</strong> Curso el <strong>Doble Grado en ADE y Título Superior en Data Science</strong> (7,1 / 10).<br>• <strong>KEDGE Business School (Bordeaux, 2025):</strong> Completé mi Erasmus con una nota media de <strong>8,63 / 10</strong>.<br>• <strong>Inmersión en Irlanda:</strong> Estancia intensiva con Interway en Bray y Dublín.`,
+          en: `<strong>My Academic Background:</strong><br><br>• <strong>ESIC University (2022 - Present):</strong> Dual Degree in <strong>Business Administration (BBA) &amp; Data Science</strong> (7.1 / 10).<br>• <strong>KEDGE Business School (Bordeaux, 2025):</strong> Erasmus exchange completed with an <strong>8.63 / 10 GPA</strong>.<br>• <strong>Ireland Immersion:</strong> Intensive 1-month stay in Bray &amp; Dublin with Interway.`
+        },
+        carrefour: {
+          phrases: ['que hiciste en carrefour', 'carrefour pass'],
+          keys: ['carrefour', 'python', 'pass', 'ffss', 'automatizacion', 'automated', 'pandas', '85'],
+          es: `<strong>Mi Experiencia en Carrefour (Beca Captación FF&amp;SS, 2026):</strong><br><br>Automaticé por iniciativa propia <strong>6 procesos de reporting comercial en Python (Spyder / Pandas)</strong>, reduciendo en un <strong>85% el tiempo manual</strong>. También gestioné reporting de Carrefour PASS y guías para hipermercados.`,
+          en: `<strong>My Experience at Carrefour (Financial Services Intern, 2026):</strong><br><br>I proactively automated <strong>6 commercial reporting pipelines in Python (Spyder / Pandas)</strong>, cutting manual work by <strong>85%</strong>, while managing Carrefour PASS reporting and store training guides.`
+        },
+        campofrio: {
+          phrases: ['rol en campofrio', 'que hiciste en campofrio'],
+          keys: ['campofrio', 'sap', 'ibis', 'controlling', 'rappel', 'rappels', 'rebate', 'contable'],
+          es: `<strong>Mi Experiencia en Campofrío (Beca Controlling Comercial, 2025-2026):</strong><br><br>Monitoricé márgenes en <strong>SAP ERP, IBIS y Excel</strong>, realicé auditoría de rappels por volumen y di soporte en cierres contables mensuales.`,
+          en: `<strong>My Experience at Campofrío (Commercial Controlling Intern, 2025-2026):</strong><br><br>Monitored margins across <strong>SAP ERP, IBIS, and Excel</strong>, audited volume rebates (rappels), and supported monthly accounting closes.`
+        },
+        corteingles: {
+          phrases: ['que hiciste en el corte ingles', 'corte ingles'],
+          keys: ['corte', 'ingles', 'uat', 'as is', 'to be', 'analista', 'analyst', 'forecasting'],
+          es: `<strong>Mi Experiencia en El Corte Inglés (Beca Analista de Negocios):</strong><br><br>Fui enlace funcional entre Negocio y TI, realizando mapeo <strong>As-Is / To-Be</strong>, pruebas <strong>UAT</strong> y modelos de forecasting de demanda.`,
+          en: `<strong>My Experience at El Corte Inglés (Business Analyst Intern):</strong><br><br>Acted as Business-IT liaison, handling <strong>As-Is / To-Be</strong> process mapping, <strong>UAT</strong> testing, and demand forecasting models.`
+        },
+        experiencia: {
+          phrases: ['experiencia laboral', 'donde has trabajado', 'donde trabajaste'],
+          keys: ['experiencia', 'experience', 'trabajo', 'work', 'empresas', 'companies', 'trayectoria', 'cv'],
+          es: `<strong>Mi Trayectoria Profesional:</strong><br><br>1. <strong>Carrefour (2026):</strong> Automatización de 6 procesos en Python (-85% tiempo).<br>2. <strong>Campofrío (2025-2026):</strong> Controlling comercial, SAP/IBIS, rappels y cierres.<br>3. <strong>El Corte Inglés:</strong> Analista de negocios TI, As-Is/To-Be, UAT y forecasting.`,
+          en: `<strong>My Work Experience:</strong><br><br>1. <strong>Carrefour (2026):</strong> Automated 6 reporting workflows in Python (-85% time).<br>2. <strong>Campofrío (2025-2026):</strong> Commercial controlling, SAP/IBIS, rebates, and monthly closes.<br>3. <strong>El Corte Inglés:</strong> Business-IT analyst, As-Is/To-Be mapping, UAT, and forecasting.`
+        },
+        tfg: {
+          phrases: ['de que trata tu tfg', 'trabajo de fin de grado'],
+          keys: ['tfg', 'thesis', 'amazon', 'fin de grado', '170', 'liderazgo', 'leadership'],
+          es: `<strong>Mi TFG: “Impacto del Liderazgo en Amazon”</strong><br><br>Investigación empírica sobre la cultura <em>Day 1</em> con <strong>170 encuestas cuantitativas</strong> y entrevistas. Puedes previsualizarlo o descargarlo en <strong>Educación &amp; TFG</strong>.`,
+          en: `<strong>My Bachelor Thesis: “Impact of Leadership at Amazon”</strong><br><br>Empirical research on Amazon's <em>Day 1</em> culture based on <strong>170 quantitative surveys</strong> and interviews. Preview or download it on the <strong>Education &amp; Thesis</strong> page.`
+        },
+        habilidades: {
+          phrases: ['que herramientas dominas', 'habilidades tecnicas'],
+          keys: ['herramientas', 'tools', 'habilidades', 'skills', 'dominas', 'use', 'power bi', 'azure', 'excel', 'ga4', 'certificaciones'],
+          es: `<strong>Mis Herramientas &amp; Certificaciones:</strong><br><br>• <strong>Datos &amp; Código:</strong> Python (Pandas, NumPy), R, Power BI (DAX), GA4.<br>• <strong>ERP &amp; Finanzas:</strong> SAP ERP, IBIS, Excel Avanzado.<br>• <strong>Cloud &amp; Procesos:</strong> Azure AZ-900 y AI-900, As-Is/To-Be, UAT.`,
+          en: `<strong>My Tools &amp; Certifications:</strong><br><br>• <strong>Data &amp; Code:</strong> Python (Pandas, NumPy), R, Power BI (DAX), GA4.<br>• <strong>ERP &amp; Finance:</strong> SAP ERP, IBIS, Advanced Excel.<br>• <strong>Cloud &amp; Processes:</strong> Azure AZ-900 &amp; AI-900, As-Is/To-Be, UAT.`
+        },
+        deportes_voluntariado: {
+          phrases: ['que deportes', 'has hecho voluntariado'],
+          keys: ['deporte', 'deportes', 'baloncesto', 'natacion', 'tenis', 'capitana', 'voluntariado', 'egidio', 'amavir', 'sports', 'volunteering'],
+          es: `<strong>Liderazgo Deportivo &amp; Voluntariado:</strong><br><br>• <strong>Deportes:</strong> Capitana de baloncesto en La Salle Sagrado Corazón y competición en natación y tenis (Ciudad de la Raqueta).<br>• <strong>Voluntariado:</strong> Reparto de alimentos con Comunidad de Sant'Egidio y acompañamiento a mayores en Amavir Pozuelo (MásESIC).`,
+          en: `<strong>Sports Leadership &amp; Volunteering:</strong><br><br>• <strong>Sports:</strong> Basketball team captain at La Salle Sagrado Corazón, plus competitive swimming and tennis.<br>• <strong>Volunteering:</strong> Food distribution with Comunidad de Sant'Egidio and senior companionship at Amavir Pozuelo (MásESIC).`
+        },
+        retos_contratar: {
+          phrases: ['mas dificil', 'mayor reto', 'por que contratar', 'por que contratarte', 'why hire'],
+          keys: ['contratar', 'contratarte', 'hire', 'valor', 'value', 'diferencial', 'why', 'dificil', 'reto', 'retos', 'solucion', 'soluciones'],
+          es: `<strong>Cómo aporto soluciones y por qué incorporarme a tu equipo:</strong><br><br>Uno la visión de negocio (ADE) con la ejecución técnica (Data Science): en Carrefour resolví un cuello de botella programando 6 procesos en Python (-85% tiempo), en Campofrío aporté rigor en cierres SAP y mantengo un 8,63 en KEDGE.`,
+          en: `<strong>How I deliver solutions &amp; why hire me:</strong><br><br>I combine business strategy (BBA) with technical execution (Data Science): solved reporting bottlenecks at Carrefour with 6 Python workflows (-85% manual time), delivered SAP controlling rigor at Campofrío, and earned an 8.63/10 GPA at KEDGE.`
+        }
       };
 
       function generateFirstPersonLocalResponse(raw) {
@@ -2295,13 +2385,22 @@ VERIFIED PROFILE:
         let best = null, bestScore = 0;
         for (const item of Object.values(knowledge)) {
           let score = 0;
-          for (const kw of item.keys) { if (q.includes(kw)) score += 2; }
+          if (item.phrases) {
+            for (const ph of item.phrases) { if (q.includes(ph)) score += 10; }
+          }
+          for (const kw of item.keys) {
+            if (kw.includes(' ')) { if (q.includes(kw)) score += 4; }
+            else if (new RegExp(`\\b${kw}\\b`, 'i').test(q)) { score += 2; }
+          }
           if (score > bestScore) { bestScore = score; best = item[CURRENT_LANG] || item.es; }
         }
         if (best) return best;
-        return CURRENT_LANG === 'en'
-          ? `That specific detail isn't listed in my public portfolio. I'd be happy to answer directly via <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-semibold">Gmail</a> or <a href="https://wa.me/34680198467" target="_blank" class="text-amber-700 underline font-semibold">WhatsApp (+34 680 19 84 67)</a>.`
-          : `No tengo ese dato específico registrado en mi perfil público. Estaré encantada de responderte personalmente por <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-semibold">Gmail</a> o <a href="https://wa.me/34680198467" target="_blank" class="text-amber-700 underline font-semibold">WhatsApp (+34 680 19 84 67)</a>.`;
+
+        if (CURRENT_LANG === 'en') {
+          return `<strong>How I can help with that:</strong><br><br>While that exact question isn’t detailed in my public CV, I approach new challenges by combining <strong>Business (BBA)</strong> and <strong>Data Science</strong>: Python automation, SAP/Excel controlling, and Power BI analytics.<br><br>If you’d like to discuss it personally, please reach out via <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-semibold">Gmail</a> or <a href="https://wa.me/34680198467" target="_blank" class="text-amber-700 underline font-semibold">WhatsApp (+34 680 19 84 67)</a>.<div class="flex flex-wrap gap-1.5 pt-2"><button type="button" class="chat-chip-inline px-2 py-0.5 rounded bg-stone-200 text-stone-800 text-[11px] font-semibold" data-query="What is your name?">My Profile</button><button type="button" class="chat-chip-inline px-2 py-0.5 rounded bg-stone-200 text-stone-800 text-[11px] font-semibold" data-query="What is your experience?">Experience</button><button type="button" class="chat-chip-inline px-2 py-0.5 rounded bg-stone-200 text-stone-800 text-[11px] font-semibold" data-query="Why hire you?">Solutions &amp; Value</button></div>`;
+        }
+
+        return `<strong>Cómo puedo darte solución en base a mi perfil:</strong><br><br>Ese punto concreto no figura literalmente en mi CV público, pero abordo cualquier reto similar uniendo <strong>ADE y Data Science</strong>: automatización en Python, controlling financiero en SAP/Excel y cuadros de mando en Power BI.<br><br>Para darte una respuesta directa y personalizada, puedes escribirme por <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dragunadianaelena@gmail.com" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline font-semibold">Gmail</a> o <a href="https://wa.me/34680198467" target="_blank" class="text-amber-700 underline font-semibold">WhatsApp (+34 680 19 84 67)</a>.<div class="flex flex-wrap gap-1.5 pt-2"><button type="button" class="chat-chip-inline px-2 py-0.5 rounded bg-stone-200 text-stone-800 text-[11px] font-semibold" data-query="Como se llama esta chica">Quién soy</button><button type="button" class="chat-chip-inline px-2 py-0.5 rounded bg-stone-200 text-stone-800 text-[11px] font-semibold" data-query="Cual es tu experiencia">Mi Experiencia</button><button type="button" class="chat-chip-inline px-2 py-0.5 rounded bg-stone-200 text-stone-800 text-[11px] font-semibold" data-query="Por que contratarte">Soluciones</button></div>`;
       }
     }
 
